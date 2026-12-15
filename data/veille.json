@@ -172,43 +172,59 @@
       "news": []
     },
     "nids-de-chlorofil": {
-      "checked": "2026-12-01",
+      "checked": "2026-12-15",
       "news": []
     },
     "les-roches-rouges": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "sources-de-caudalie": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "lieu-dieu": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "loire-valley-lodges": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "ile-louet": {
-      "checked": "2026-12-03",
-      "news": []
+      "checked": "2026-12-15",
+      "news": [
+        {
+          "date": "2026-12-15",
+          "type": "info",
+          "text": "Les séjours 2027 sont proposés de début mars à fin octobre ; les réservations en ligne ont ouvert le 3 décembre 2026 sur le site de l’office de tourisme de la Baie de Morlaix.",
+          "source": "https://www.breizh-info.com/2026/12/02/265908/ile-louet-les-reservations-du-gite-du-gardien-de-phare-ouvrent-demain-a-10-heures/",
+          "until": "2027-03-01"
+        }
+      ]
     },
     "maison-souquet": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "molitor": {
-      "checked": "2026-12-03",
-      "news": []
+      "checked": "2026-12-15",
+      "news": [
+        {
+          "date": "2026-12-15",
+          "type": "evenement",
+          "text": "Le 31 décembre 2026, l’hôtel organise son réveillon dans le bassin intérieur (400 invités, DJ, baignade, buffets) ; un séjour de deux nuits peut y être associé.",
+          "source": "https://www.paris.fr/evenements/le-31-decembre-molitor-embarque-400-passagers-pour-une-croisiere-ephemere-inedite-dans-son-bassin-interieur-128056",
+          "until": "2027-01-01"
+        }
+      ]
     },
     "pic-du-midi": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "off-paris-seine": {
-      "checked": "2026-12-03",
+      "checked": "2026-12-15",
       "news": []
     },
     "pella-roca": {
