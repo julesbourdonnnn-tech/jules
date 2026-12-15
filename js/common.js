@@ -173,55 +173,118 @@
     }
   });
 
-  /* ---------- Fenêtre « Être tenu informé » ----------
-   * S'affiche une seule fois, après 35 secondes ou aux deux tiers de la page,
-   * jamais pour un inscrit ; si on la ferme, elle ne revient pas avant 30 jours. */
+  /* ---------- Fenêtre « La lettre de Jules » ----------
+   * Grande fenêtre avec photo d'une adresse testée (en bas de l'écran sur téléphone).
+   * Quand : intention de quitter la page (ordinateur), à mi-lecture, ou après 25 s
+   * (9 s dès la 2e page vue) ; jamais dans les 6 premières secondes, jamais pendant
+   * une saisie, jamais pour un inscrit ; fermée, elle ne revient pas avant 14 jours.
+   * Test : ajouter ?popup=1 à l'adresse d'une page. */
   function initNewsletterPopup() {
-    if (location.protocol === "file:" && !/[?&]popup=1/.test(location.search)) return;
-    if (/studio|mentions-legales|selection|liens|compte/.test(location.pathname)) return;
+    const forced = /[?&]popup=1/.test(location.search);
+    if (location.protocol === "file:" && !forced) return;
+    if (/studio|mentions-legales|selection|liens|compte|signature|404/.test(location.pathname)) return;
     let state = null;
     try { state = localStorage.getItem("ns-nl"); } catch { return; }
-    if (state === "inscrit") return;
-    if (state && Date.now() - Number(state) < 30 * 864e5) return;
+    if (!forced && (state === "inscrit" || (state && Date.now() - Number(state) < 14 * 864e5))) return;
+    let views = 1;
+    try { views = Number(sessionStorage.getItem("ns-pv") || 0) + 1; sessionStorage.setItem("ns-pv", String(views)); } catch { /* rien */ }
+    const t0 = Date.now();
     let shown = false, timer;
-    const show = () => {
-      if (shown || document.querySelector(".drawer:not([hidden]), .menu-sheet:not([hidden])")) return;
-      shown = true;
+    const busy = () => !!document.querySelector(".drawer:not([hidden]), .menu-sheet:not([hidden]), .surprise.open")
+      || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    const pickHotel = () => {
+      const list = (C.data().HOTELS || []).filter((h) => h.images && h.images[0]);
+      const tested = list.filter(C.isTested);
+      const pool = tested.length ? tested : list.filter(C.isCoupDeCoeur);
+      return pool[Math.floor(Math.random() * pool.length)] || list[0];
+    };
+    const cleanup = () => {
       clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("mouseout", onLeave);
+    };
+    const show = () => {
+      if (shown) return;
+      if (!forced && Date.now() - t0 < 6000) return;
+      if (busy()) { clearTimeout(timer); timer = setTimeout(show, 8000); return; }
+      shown = true;
+      cleanup();
+      const h = pickHotel();
+      const tested = h && C.isTested(h);
+      const back = document.activeElement;
       const box = document.createElement("div");
-      box.className = "nl-pop";
+      box.className = "nl-modal";
       box.setAttribute("role", "dialog");
-      box.setAttribute("aria-label", "Être tenu informé");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-labelledby", "nl-modal-title");
       box.innerHTML = `
-        <button type="button" class="nl-pop-close" aria-label="Fermer">×</button>
-        <div class="nl-pop-head">
-          <div>
-            <p class="nl-pop-kicker">La lettre de Jules</p>
-            <h3>Être tenu informé</h3>
+        <div class="nl-modal-card">
+          <button type="button" class="nl-modal-close" aria-label="Fermer">×</button>
+          ${h ? `<figure class="nl-modal-media">
+            <img src="${C.img(h.images[0], 900)}" alt="${C.escapeHtml(h.name)}" decoding="async">
+            <figcaption><span class="nl-modal-badge">${tested ? "✓ Testé par Jules" : "Coup de cœur"}</span><strong>${C.escapeHtml(h.name)}</strong> · ${C.escapeHtml(h.city)}</figcaption>
+          </figure>` : ""}
+          <div class="nl-modal-body">
+            <p class="nl-modal-kicker">La lettre de Jules · gratuite, une fois par mois</p>
+            <h3 id="nl-modal-title">Une nuit hors du commun, chaque mois dans votre boîte</h3>
+            <ul class="nl-modal-list">
+              <li>Mes nouveaux séjours testés, racontés sans filtre</li>
+              <li>Les nouvelles adresses et les offres repérées sur les sites officiels</li>
+              <li>Une idée de week-end près de chez vous, en train ou en voiture</li>
+            </ul>
+            ${C.newsletterForm("fenetre", "nl-form-pop")}
+            <button type="button" class="nl-modal-later">Non merci</button>
           </div>
-        </div>
-        <p class="nl-pop-text">Les nouveaux établissements du site, mes derniers avis testés et les hôtels qui rejoignent mes coups de cœur : une lettre par mois, rien de plus. Juste votre e-mail, rien d'autre.</p>
-        ${C.newsletterForm("fenetre", "nl-form-pop")}
-        <button type="button" class="nl-pop-later">Non merci</button>`;
+        </div>`;
+      const submit = box.querySelector('button[type="submit"]');
+      if (submit) submit.textContent = "Recevoir la lettre";
       document.body.appendChild(box);
+      document.documentElement.classList.add("nl-lock");
       requestAnimationFrame(() => box.classList.add("open"));
+      track("Fenêtre lettre", { source: getSource() || "direct" });
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) box.querySelector('input[type="email"]').focus({ preventScroll: true });
       const close = () => {
         try { if (localStorage.getItem("ns-nl") !== "inscrit") localStorage.setItem("ns-nl", String(Date.now())); } catch { /* rien */ }
+        document.removeEventListener("keydown", onKey);
+        document.documentElement.classList.remove("nl-lock");
         box.classList.remove("open");
         setTimeout(() => box.remove(), 400);
+        if (back && back.focus) back.focus({ preventScroll: true });
       };
-      box.querySelector(".nl-pop-close").addEventListener("click", close);
-      box.querySelector(".nl-pop-later").addEventListener("click", close);
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); }, { once: true });
-      box.querySelector("form").addEventListener("submit", () => setTimeout(() => { if (box.querySelector(".sent")) setTimeout(close, 2600); }, 1500));
+      const onKey = (e) => { if (e.key === "Escape") close(); };
+      document.addEventListener("keydown", onKey);
+      box.addEventListener("click", (e) => { if (e.target === box) close(); });
+      box.querySelector(".nl-modal-close").addEventListener("click", close);
+      box.querySelector(".nl-modal-later").addEventListener("click", close);
+      // Après l'inscription : remerciement et une première idée de lecture
+      const form = box.querySelector("form");
+      form.addEventListener("submit", () => {
+        let n = 0;
+        const wait = setInterval(() => {
+          n++;
+          if (form.classList.contains("sent")) {
+            clearInterval(wait);
+            box.querySelector(".nl-modal-body").innerHTML = `
+              <div class="nl-modal-thanks" role="status">
+                <p class="nl-modal-kicker">C'est noté ✦</p>
+                <h3 id="nl-modal-title">Merci, à très vite dans votre boîte</h3>
+                <p>La prochaine lettre arrive le mois prochain. En attendant, voici les adresses qui me marquent en ce moment.</p>
+                <a class="btn btn-primary" href="${C.page("guides/coups-de-coeur-de-jules.html")}">Voir mon coup de cœur du moment</a>
+                <button type="button" class="nl-modal-later">Fermer</button>
+              </div>`;
+            box.querySelector(".nl-modal-thanks .nl-modal-later").addEventListener("click", close);
+          } else if (n > 40) clearInterval(wait);
+        }, 250);
+      });
     };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
-      if (max > 400 && scrollY / max > 0.66) show();
+      if (max > 600 && scrollY / max > 0.5) show();
     };
-    timer = setTimeout(show, /[?&]popup=1/.test(location.search) ? 300 : 35000);
+    const onLeave = (e) => { if (!e.relatedTarget && e.clientY <= 0) show(); };
+    timer = setTimeout(show, forced ? 300 : views >= 2 ? 9000 : 25000);
     window.addEventListener("scroll", onScroll, { passive: true });
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) document.addEventListener("mouseout", onLeave);
   }
 
   /* ---------- « Une question pour Jules ? » ---------- */

@@ -1477,25 +1477,52 @@ body.has-compare .site-footer { padding-bottom: 110px; }
   .results-right { width: 100%; justify-content: space-between; }
 }
 
-/* Fenêtre « Être tenu informé » */
-.nl-pop { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 1100; width: min(400px, calc(100vw - 32px)); padding: 24px 24px 18px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(16px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
-.nl-pop.open { opacity: 1; transform: none; }
-.nl-pop-close { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; background: transparent; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 50%; }
-.nl-pop-close:hover { background: var(--cream); color: var(--ink); }
-.nl-pop-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding-right: 26px; }
-.nl-pop-head img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
-.nl-pop-kicker { margin: 0 0 2px; font: 600 .68rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--terracotta); }
-.nl-pop h3 { margin: 0; font-size: 1.5rem; }
-.nl-pop-text { margin: 0 0 14px; font-size: .92rem; line-height: 1.55; color: var(--ink-soft); }
-.nl-pop .nl-form { display: grid; gap: 8px; }
-.nl-pop .nl-form input[type="email"] { width: 100%; box-sizing: border-box; }
-.nl-pop .nl-form .btn { width: 100%; }
-.nl-pop .nl-legal { font-size: .72rem; margin: 2px 0 0; }
-.nl-pop-later { display: block; margin: 8px auto 0; border: 0; background: none; font: inherit; font-size: .84rem; color: var(--muted); cursor: pointer; text-decoration: underline; }
-@media (max-width: 600px) {
-  .nl-pop { left: 0; right: 0; bottom: 0; width: auto; border-radius: 22px 22px 0 0; padding: 22px max(18px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); }
+/* Fenêtre « La lettre de Jules » */
+html.nl-lock { overflow: hidden; }
+.nl-modal { position: fixed; inset: 0; z-index: 2900; display: grid; place-items: center; padding: 16px; background: rgba(8,14,12,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.nl-modal.open { opacity: 1; }
+.nl-modal-card { position: relative; width: min(860px, 100%); max-height: calc(100vh - 32px); display: grid; grid-template-columns: 1fr 1.08fr; background: var(--paper); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-lg); transform: translateY(24px) scale(.97); transition: transform .5s var(--ease); }
+.nl-modal.open .nl-modal-card { transform: none; }
+.nl-modal-media { position: relative; margin: 0; min-height: 460px; background: var(--night); }
+.nl-modal-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nl-modal-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,14,12,.75), rgba(8,14,12,0) 50%); }
+.nl-modal-media figcaption { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; color: #fff; font-size: .9rem; line-height: 1.4; }
+.nl-modal-media figcaption strong { font: 400 1.15rem/1.2 var(--serif); }
+.nl-modal-badge { display: table; margin-bottom: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font: 600 .64rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.nl-modal-body { padding: 40px 36px 26px; overflow-y: auto; }
+.nl-modal-kicker { margin: 0 0 10px; font: 600 .68rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--terracotta); }
+.nl-modal h3 { margin: 0 0 18px; font: 400 clamp(1.55rem, 2.6vw, 2.05rem)/1.12 var(--serif); color: var(--ink); }
+.nl-modal-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+.nl-modal-list li { position: relative; padding-left: 26px; font-size: .94rem; line-height: 1.45; color: var(--ink-soft); }
+.nl-modal-list li::before { content: "✦"; position: absolute; left: 3px; top: 0; color: var(--gold); }
+.nl-modal .nl-form { display: grid; gap: 8px; }
+.nl-modal .nl-form input[type="email"] { width: 100%; box-sizing: border-box; min-height: 50px; }
+.nl-modal .nl-form .btn { width: 100%; min-height: 50px; }
+.nl-modal .nl-legal { font-size: .72rem; margin: 4px 0 0; color: var(--muted); }
+.nl-modal-later { display: block; margin: 12px auto 0; border: 0; background: none; font: inherit; font-size: .85rem; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.nl-modal-later:hover { color: var(--ink); }
+.nl-modal-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(251,248,242,.94); color: var(--ink); font-size: 1.45rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow); }
+.nl-modal-close:hover { background: #fff; }
+.nl-modal-thanks p:not(.nl-modal-kicker) { margin: 0 0 20px; color: var(--ink-soft); line-height: 1.55; }
+.nl-modal-thanks .btn { width: 100%; }
+@media (max-width: 720px) {
+  .nl-modal { place-items: end center; padding: 0; }
+  .nl-modal-card { width: 100%; max-height: 88vh; grid-template-columns: 1fr; grid-template-rows: 118px minmax(0, 1fr); border-radius: 24px 24px 0 0; transform: translateY(100%); }
+  .nl-modal-media { min-height: 0; }
+  .nl-modal-media figcaption { left: 18px; bottom: 12px; font-size: .84rem; }
+  .nl-modal-media figcaption strong { font-size: 1rem; }
+  .nl-modal-badge { margin-bottom: 5px; }
+  .nl-modal-body { padding: 18px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .nl-modal-kicker { font-size: .62rem; margin-bottom: 8px; }
+  .nl-modal h3 { font-size: 1.36rem; margin-bottom: 12px; }
+  .nl-modal-list { gap: 5px; margin-bottom: 14px; }
+  .nl-modal-list li { font-size: .88rem; }
+  .nl-modal .nl-form input[type="email"], .nl-modal .nl-form .btn { min-height: 46px; }
+  .nl-modal .nl-legal { font-size: .68rem; }
+  .nl-modal-later { margin-top: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .nl-pop { transition: none; } }
+@media (max-width: 720px) and (max-height: 760px) { .nl-modal-list li:nth-child(3) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nl-modal, .nl-modal-card { transition: none; } }
 /* « Le mot de Jules » sans photo (le portrait est réservé à « Qui suis-je ») */
 .jules { grid-template-columns: 1fr; justify-items: start; }
 .jules-text { max-width: 760px; }
