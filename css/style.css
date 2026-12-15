@@ -1509,17 +1509,28 @@ html.nl-lock { overflow: hidden; }
 .nl-modal-thanks { clear: none; }
 .nl-modal-thanks .btn { width: 100%; }
 @media (max-width: 720px) {
-  .nl-modal { place-items: end center; padding: 0; }
-  .pc { width: 100%; max-height: 88vh; grid-template-columns: 1fr; grid-template-rows: 120px minmax(0, 1fr); border-radius: 22px 22px 0 0; transform: translateY(100%); }
-  .nl-modal.open .pc { transform: none; }
-  .pc-photo { margin: 0; min-height: 0; border-radius: 22px 22px 0 0; }
-  .pc-back { margin: 0; border: 0; padding: 18px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .pc-back::before { width: 92px; height: 18px; }
-  .pc-stamp { top: 70px; right: 18px; }
-  .pc-photo figcaption { right: 100px; font-size: .98rem; }
-  .pc-mark { display: none; }
-  .pc h3 { font-size: 1.45rem; }
-  .pc-msg { font-size: .98rem; margin-bottom: 12px; }
+  .nl-modal { padding: 14px; }
+  .pc { width: min(420px, 100%); max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .nl-modal.open .pc { transform: rotate(-1deg); }
+  .pc-photo { margin: 10px 10px 0; min-height: 0; height: 150px; }
+  .pc-photo figcaption { font-size: .95rem; }
+  .pc-back { margin: 10px 0 0; border-left: 0; border-top: 1px dashed #e0d6c4; padding: 14px 16px 12px; }
+  .pc-back::before { width: 86px; height: 74px; }
+  .pc-stamp { top: 184px; right: 16px; width: 50px; height: 62px; padding: 4px; }
+  .pc-mark { top: 208px; right: 44px; width: 48px; height: 48px; font-size: .38rem; }
+  .nl-modal-kicker { font-size: .6rem; margin-bottom: 8px; }
+  .pc h3 { font-size: 1.32rem; margin-bottom: 8px; }
+  .pc-msg { font-size: .93rem; line-height: 1.45; margin-bottom: 10px; }
+  .pc .nl-form { gap: 8px; }
+  .pc .nl-form input[type="email"] { min-height: 40px; }
+  .pc .nl-form .btn { min-height: 46px; }
+  .pc .nl-legal { font-size: .64rem; }
+  .nl-modal-later { margin-top: 6px; }
+}
+@media (max-width: 720px) and (max-height: 700px) {
+  .pc-photo { height: 112px; }
+  .pc-stamp { top: 146px; }
+  .pc-mark { top: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { .nl-modal, .pc { transition: none; } }
 /* « Le mot de Jules » sans photo (le portrait est réservé à « Qui suis-je ») */
