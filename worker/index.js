@@ -275,6 +275,13 @@ async function statsPage(url, env) {
   const one = async (sql, ...args) => (await q(sql, ...args))[0] || {};
   const totals = async (from) => one("SELECT COALESCE(SUM(visit),0) AS visites, COALESCE(SUM(type='vue'),0) AS pages FROM events WHERE day >= ?", from);
   const [today, week, month, all] = await Promise.all([totals(day(0)), totals(day(6)), totals(day(29)), totals("2000-01-01")]);
+  // Chiffres demandés par les hôteliers : les 90 derniers jours
+  const [q90, fiches90, clicks90, first] = await Promise.all([
+    totals(day(89)),
+    one("SELECT COUNT(*) AS vues, COUNT(DISTINCT path) AS fiches FROM events WHERE type='vue' AND path LIKE '/hotels/%' AND day >= ?", day(89)),
+    one("SELECT COUNT(*) AS n FROM events WHERE type IN ('Site officiel','Réservation') AND day >= ?", day(89)),
+    one("SELECT MIN(day) AS d FROM events"),
+  ]);
   const daily = await q("SELECT day, SUM(visit) AS visites, SUM(type='vue') AS pages FROM events WHERE day >= ? GROUP BY day ORDER BY day", day(29));
   const pagesTop = await q("SELECT path, COUNT(*) AS n FROM events WHERE type='vue' AND day >= ? GROUP BY path ORDER BY n DESC LIMIT 12", day(29));
   const refs = await q("SELECT CASE WHEN ref='' THEN 'Accès direct ou favori' ELSE ref END AS ref, COUNT(*) AS n FROM events WHERE type='vue' AND visit=1 AND day >= ? GROUP BY 1 ORDER BY n DESC LIMIT 10", day(29));
@@ -337,6 +344,7 @@ async function statsPage(url, env) {
     <div class="kpi"><small>30 derniers jours</small><strong>${nf(month.visites)}</strong><span>visites · ${nf(month.pages)} pages</span></div>
     <div class="kpi"><small>Depuis le début</small><strong>${nf(all.visites)}</strong><span>visites · ${nf(all.pages)} pages</span></div>
   </div>
+  <div class="card"><h2>Pour répondre aux hôteliers : les 90 derniers jours</h2><p style="margin:0">${nf(q90.visites)} visites · ${nf(q90.pages)} pages lues · ${nf(fiches90.vues)} vues de fiches d'hôtels${fiches90.fiches ? ` (${nf(Math.round(fiches90.vues / fiches90.fiches))} en moyenne par fiche)` : ""} · ${nf(clicks90.n)} clics vers les sites des établissements.${first.d ? ` <span style="color:var(--muted)">Mesures depuis le ${new Date(first.d + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}.</span>` : ""}</p></div>
   <div class="card"><h2>Visites par jour (30 derniers jours)</h2><div class="chart">${bars}</div></div>
   <div class="grid">
     <div class="card"><h2>Pages les plus lues</h2>${table(pagesTop, "path", "n", pathName)}</div>

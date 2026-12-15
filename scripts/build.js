@@ -197,6 +197,10 @@ function hotelFaq(h) {
   return faq;
 }
 
+/* Liens vers le site d'un établissement qui m'a offert la nuit : qualifiés « sponsored »,
+ * comme Google le demande pour un lien lié à une contrepartie (séjour offert). */
+const relOf = (h) => (h.review && h.review.invited ? "noopener sponsored" : "noopener");
+
 /* « Sur place » : équipements vérifiés (data/hotels-infos.json) */
 function equipBlock(h) {
   const eq = C.equipOf(h);
@@ -406,7 +410,7 @@ function hotelPage(h) {
         </div>
         ${tags.length ? `<ul class="d-tags" aria-label="Envies">${tags.map((t) => `<li>${C.data().TAGS[t].icon} ${e(C.data().TAGS[t].label)}</li>`).join("")}</ul>` : ""}
         <div class="d-actions">
-          <a class="btn btn-primary" href="${e(book)}" target="_blank" rel="noopener" ${trk}>Réserver en direct</a>
+          <a class="btn btn-primary" href="${e(book)}" target="_blank" rel="${relOf(h)}" ${trk}>Réserver en direct</a>
           <button type="button" class="btn btn-glass" data-open-gallery>▦ ${h.images.length} photos</button>
           ${C.favButton(h, "fav-lg fav-glass")}
           <button type="button" class="btn-round" data-compare="${e(h.id)}" aria-pressed="false" aria-label="Ajouter ${e(h.name)} au comparateur" title="Comparer">⇄</button>
@@ -424,7 +428,7 @@ function hotelPage(h) {
         <a href="#infos">Infos pratiques</a>
         <a href="#questions">Questions</a>
         <a href="#localisation">Localisation</a>
-        <a class="d-tabs-book btn btn-primary" href="${e(book)}" target="_blank" rel="noopener" ${trk}>${h.isClosed ? "Site officiel" : "Réserver en direct"}</a>
+        <a class="d-tabs-book btn btn-primary" href="${e(book)}" target="_blank" rel="${relOf(h)}" ${trk}>${h.isClosed ? "Site officiel" : "Réserver en direct"}</a>
       </div>
     </nav>
 
@@ -515,8 +519,8 @@ function hotelPage(h) {
         <p class="book-price">${budgetHtml(h)} <span>${e(b.range)}</span></p>
         ${h.isClosed
           ? `<p class="book-closed">${e(h.closed.label || "Temporairement fermé")}</p>
-        <a class="btn btn-ghost btn-block" href="${e(book)}" target="_blank" rel="noopener" ${trk}>Suivre la réouverture</a>`
-          : `<a class="btn btn-primary btn-block" href="${e(book)}" target="_blank" rel="noopener" ${trk}>Réserver en direct</a>`}
+        <a class="btn btn-ghost btn-block" href="${e(book)}" target="_blank" rel="${relOf(h)}" ${trk}>Suivre la réouverture</a>`
+          : `<a class="btn btn-primary btn-block" href="${e(book)}" target="_blank" rel="${relOf(h)}" ${trk}>Réserver en direct</a>`}
         <p class="book-direct">Sur le site officiel de l'établissement : tarifs, disponibilités et conditions à jour.</p>
         ${(VEILLE[h.id] || {}).checked ? `<p class="book-checked">✓ Informations vérifiées le ${e(frDate(VEILLE[h.id].checked))}</p>` : ""}
         <p class="book-tip"><strong>Conseil</strong> ${e(C.bookingTip(h))}</p>
@@ -526,7 +530,7 @@ function hotelPage(h) {
           <li>✓ Une question ? L'établissement vous répond lui-même</li>
         </ul>
         ${h.isClosed ? "" : h.giftUrl
-          ? `<a class="book-gift" href="${e(h.giftUrl)}" target="_blank" rel="noopener" data-track="Cartes cadeaux" data-hotel="${e(h.id)}">🎁 Envie d'offrir cette nuit ? <span>Les cartes cadeaux de l'établissement →</span></a>`
+          ? `<a class="book-gift" href="${e(h.giftUrl)}" target="_blank" rel="${relOf(h)}" data-track="Cartes cadeaux" data-hotel="${e(h.id)}">🎁 Envie d'offrir cette nuit ? <span>Les cartes cadeaux de l'établissement →</span></a>`
           : gift ? `<a class="book-gift" href="${C.guideUrl(gift)}">🎁 Envie d'offrir cette nuit ? <span>Mes idées cadeaux →</span></a>` : ""}
       </aside>
     </div>
@@ -545,7 +549,7 @@ function hotelPage(h) {
     <div class="mobile-book">
       <span>${budgetHtml(h)}<small>${e(b.short || "")}</small></span>
       <a class="btn btn-ghost" href="#reserver" data-scroll-book>Infos</a>
-      <a class="btn btn-primary" href="${e(book)}" target="_blank" rel="noopener" ${trk}>Réserver en direct</a>
+      <a class="btn btn-primary" href="${e(book)}" target="_blank" rel="${relOf(h)}" ${trk}>Réserver en direct</a>
     </div>
   </main>
 
@@ -614,7 +618,7 @@ function guidePage(g) {
           <ul class="g-hl">${h.highlights.map((x) => `<li>${e(x)}</li>`).join("")}</ul>
           <div class="g-cta">
             <a class="btn btn-ghost" href="${C.hotelUrl(h)}">Voir la fiche</a>
-            <a class="btn btn-primary" href="${e(book)}" target="_blank" rel="noopener" data-track="Site officiel" data-hotel="${e(h.id)}" data-book="${e(h.id)}">Réserver en direct</a>
+            <a class="btn btn-primary" href="${e(book)}" target="_blank" rel="${relOf(h)}" data-track="Site officiel" data-hotel="${e(h.id)}" data-book="${e(h.id)}">Réserver en direct</a>
           </div>
         </div>
       </article>`;
