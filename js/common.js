@@ -174,7 +174,7 @@
   });
 
   /* ---------- Fenêtre « La lettre de Jules » ----------
-   * Grande fenêtre avec photo d'une adresse testée (en bas de l'écran sur téléphone).
+   * Une carte postale : photo d'une adresse testée, timbre, cachet (en bas de l'écran sur téléphone).
    * Quand : intention de quitter la page (ordinateur), à mi-lecture, ou après 25 s
    * (9 s dès la 2e page vue) ; jamais dans les 6 premières secondes, jamais pendant
    * une saisie, jamais pour un inscrit ; fermée, elle ne revient pas avant 14 jours.
@@ -192,11 +192,13 @@
     let shown = false, timer;
     const busy = () => !!document.querySelector(".drawer:not([hidden]), .menu-sheet:not([hidden]), .surprise.open")
       || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
-    const pickHotel = () => {
+    const rand = (a) => a[Math.floor(Math.random() * a.length)];
+    const pickHotels = () => {
       const list = (C.data().HOTELS || []).filter((h) => h.images && h.images[0]);
       const tested = list.filter(C.isTested);
-      const pool = tested.length ? tested : list.filter(C.isCoupDeCoeur);
-      return pool[Math.floor(Math.random() * pool.length)] || list[0];
+      const front = rand(tested.length ? tested : list.filter(C.isCoupDeCoeur)) || list[0];
+      const stamp = rand(list.filter((h) => h !== front && (C.isCoupDeCoeur(h) || C.isTested(h)))) || rand(list.filter((h) => h !== front));
+      return [front, stamp];
     };
     const cleanup = () => {
       clearTimeout(timer);
@@ -209,8 +211,8 @@
       if (busy()) { clearTimeout(timer); timer = setTimeout(show, 8000); return; }
       shown = true;
       cleanup();
-      const h = pickHotel();
-      const tested = h && C.isTested(h);
+      const [h, st] = pickHotels();
+      const E = C.escapeHtml;
       const back = document.activeElement;
       const box = document.createElement("div");
       box.className = "nl-modal";
@@ -218,26 +220,26 @@
       box.setAttribute("aria-modal", "true");
       box.setAttribute("aria-labelledby", "nl-modal-title");
       box.innerHTML = `
-        <div class="nl-modal-card">
+        <div class="pc">
           <button type="button" class="nl-modal-close" aria-label="Fermer">×</button>
-          ${h ? `<figure class="nl-modal-media">
-            <img src="${C.img(h.images[0], 900)}" alt="${C.escapeHtml(h.name)}" decoding="async">
-            <figcaption><span class="nl-modal-badge">${tested ? "✓ Testé par Jules" : "Coup de cœur"}</span><strong>${C.escapeHtml(h.name)}</strong> · ${C.escapeHtml(h.city)}</figcaption>
+          ${h ? `<figure class="pc-photo">
+            <img src="${C.img(h.images[0], 900)}" alt="${E(h.name)}" decoding="async">
+            <figcaption>${E(h.city)}, ${E(h.name)}</figcaption>
           </figure>` : ""}
-          <div class="nl-modal-body">
-            <p class="nl-modal-kicker">La lettre de Jules · gratuite, une fois par mois</p>
-            <h3 id="nl-modal-title">Une nuit hors du commun, chaque mois dans votre boîte</h3>
-            <ul class="nl-modal-list">
-              <li>Mes nouveaux séjours testés, racontés sans filtre</li>
-              <li>Les nouvelles adresses et les offres repérées sur les sites officiels</li>
-              <li>Une idée de week-end près de chez vous, en train ou en voiture</li>
-            </ul>
-            ${C.newsletterForm("fenetre", "nl-form-pop")}
-            <button type="button" class="nl-modal-later">Non merci</button>
+          ${st ? `<span class="pc-stamp" aria-hidden="true"><img src="${C.img(st.images[0], 400)}" alt=""></span>` : ""}
+          <span class="pc-mark" aria-hidden="true">Nuits<br>Singulières<br>· ${new Date().getFullYear()} ·</span>
+          <div class="pc-back">
+            <div class="pc-content">
+              <p class="nl-modal-kicker">Une carte postale par mois</p>
+              <h3 id="nl-modal-title">Chaque mois, je vous écris d'un endroit hors du commun.</h3>
+              <p class="pc-msg">Un lieu qui m'a marqué, la chambre à demander, et les nouvelles adresses du mois. <span class="pc-sign">— Jules</span></p>
+              ${C.newsletterForm("fenetre", "nl-form-pop")}
+              <button type="button" class="nl-modal-later">Non merci</button>
+            </div>
           </div>
         </div>`;
       const submit = box.querySelector('button[type="submit"]');
-      if (submit) submit.textContent = "Recevoir la lettre";
+      if (submit) submit.textContent = "Recevoir ma carte postale";
       document.body.appendChild(box);
       document.documentElement.classList.add("nl-lock");
       requestAnimationFrame(() => box.classList.add("open"));
@@ -264,11 +266,11 @@
           n++;
           if (form.classList.contains("sent")) {
             clearInterval(wait);
-            box.querySelector(".nl-modal-body").innerHTML = `
+            box.querySelector(".pc-content").innerHTML = `
               <div class="nl-modal-thanks" role="status">
                 <p class="nl-modal-kicker">C'est noté ✦</p>
-                <h3 id="nl-modal-title">Merci, à très vite dans votre boîte</h3>
-                <p>La prochaine lettre arrive le mois prochain. En attendant, voici les adresses qui me marquent en ce moment.</p>
+                <h3 id="nl-modal-title">Merci ! Votre première carte arrive le mois prochain.</h3>
+                <p class="pc-msg">En attendant, voici les adresses qui me marquent en ce moment. <span class="pc-sign">— Jules</span></p>
                 <a class="btn btn-primary" href="${C.page("guides/coups-de-coeur-de-jules.html")}">Voir mon coup de cœur du moment</a>
                 <button type="button" class="nl-modal-later">Fermer</button>
               </div>`;

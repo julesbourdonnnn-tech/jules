@@ -1477,52 +1477,51 @@ body.has-compare .site-footer { padding-bottom: 110px; }
   .results-right { width: 100%; justify-content: space-between; }
 }
 
-/* Fenêtre « La lettre de Jules » */
+/* Fenêtre « La lettre de Jules » : une carte postale */
 html.nl-lock { overflow: hidden; }
-.nl-modal { position: fixed; inset: 0; z-index: 2900; display: grid; place-items: center; padding: 16px; background: rgba(8,14,12,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.nl-modal { position: fixed; inset: 0; z-index: 2900; display: grid; place-items: center; padding: 16px; background: rgba(8,14,12,.55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .3s; }
 .nl-modal.open { opacity: 1; }
-.nl-modal-card { position: relative; width: min(860px, 100%); max-height: calc(100vh - 32px); display: grid; grid-template-columns: 1fr 1.08fr; background: var(--paper); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-lg); transform: translateY(24px) scale(.97); transition: transform .5s var(--ease); }
-.nl-modal.open .nl-modal-card { transform: none; }
-.nl-modal-media { position: relative; margin: 0; min-height: 460px; background: var(--night); }
-.nl-modal-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.nl-modal-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,14,12,.75), rgba(8,14,12,0) 50%); }
-.nl-modal-media figcaption { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 1; color: #fff; font-size: .9rem; line-height: 1.4; }
-.nl-modal-media figcaption strong { font: 400 1.15rem/1.2 var(--serif); }
-.nl-modal-badge { display: table; margin-bottom: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font: 600 .64rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
-.nl-modal-body { padding: 40px 36px 26px; overflow-y: auto; }
-.nl-modal-kicker { margin: 0 0 10px; font: 600 .68rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--terracotta); }
-.nl-modal h3 { margin: 0 0 18px; font: 400 clamp(1.55rem, 2.6vw, 2.05rem)/1.12 var(--serif); color: var(--ink); }
-.nl-modal-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
-.nl-modal-list li { position: relative; padding-left: 26px; font-size: .94rem; line-height: 1.45; color: var(--ink-soft); }
-.nl-modal-list li::before { content: "✦"; position: absolute; left: 3px; top: 0; color: var(--gold); }
-.nl-modal .nl-form { display: grid; gap: 8px; }
-.nl-modal .nl-form input[type="email"] { width: 100%; box-sizing: border-box; min-height: 50px; }
-.nl-modal .nl-form .btn { width: 100%; min-height: 50px; }
-.nl-modal .nl-legal { font-size: .72rem; margin: 4px 0 0; color: var(--muted); }
-.nl-modal-later { display: block; margin: 12px auto 0; border: 0; background: none; font: inherit; font-size: .85rem; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.pc { position: relative; width: min(720px, 100%); max-height: calc(100vh - 32px); display: grid; grid-template-columns: 1fr 1.05fr; background: #fffdf8; border-radius: 6px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); overflow: hidden; transform: translateY(28px) rotate(-3deg) scale(.96); transition: transform .6s var(--ease); }
+.nl-modal.open .pc { transform: rotate(-1.2deg); }
+.pc-photo { position: relative; margin: 14px 0 14px 14px; min-height: 380px; background: var(--night); border-radius: 2px; overflow: hidden; }
+.pc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,14,12,.55), rgba(8,14,12,0) 35%); }
+.pc-photo figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; font: italic 300 1.05rem/1.3 var(--serif); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.pc-back { position: relative; margin-left: 14px; padding: 26px 26px 18px 28px; border-left: 1px dashed #e0d6c4; overflow-y: auto; }
+.pc-back::before { content: ""; float: right; width: 132px; height: 118px; }
+.pc-stamp { position: absolute; z-index: 3; top: 22px; right: 58px; width: 62px; height: 76px; padding: 5px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 3px at 4px 4px, transparent 97%, #000) -4px -4px / 8px 8px; mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 3px at 4px 4px, transparent 97%, #000) -4px -4px / 8px 8px; }
+.pc-stamp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-mark { position: absolute; z-index: 4; top: 60px; right: 84px; width: 60px; height: 60px; border: 2px solid rgba(194,100,60,.55); border-radius: 50%; display: grid; place-items: center; text-align: center; font: 600 .46rem/1.25 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(194,100,60,.8); transform: rotate(-14deg); pointer-events: none; }
+.nl-modal-kicker { margin: 0 0 12px; font: 600 .64rem/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--terracotta); }
+.pc h3 { margin: 0 0 12px; font: italic 300 1.75rem/1.15 var(--serif); color: var(--ink); }
+.pc-msg { margin: 0 0 16px; font: italic 300 1.02rem/1.5 var(--serif); color: var(--ink-soft); }
+.pc-sign { font-weight: 400; color: var(--ink); white-space: nowrap; }
+.pc .nl-form { clear: both; display: grid; gap: 10px; }
+.pc .nl-form input[type="email"] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 2px; border: 0; border-bottom: 1px solid #d9d1c2; border-radius: 0; background: transparent; font-size: 1rem; box-shadow: none; }
+.pc .nl-form input[type="email"]:focus { outline: none; border-bottom-color: var(--terracotta); }
+.pc .nl-form .btn { width: 100%; min-height: 48px; margin-top: 4px; }
+.pc .nl-legal { font-size: .7rem; margin: 2px 0 0; color: var(--muted); }
+.pc .nl-msg:empty { display: none; }
+.nl-modal-later { display: block; margin: 10px auto 0; border: 0; background: none; font: inherit; font-size: .85rem; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .nl-modal-later:hover { color: var(--ink); }
-.nl-modal-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(251,248,242,.94); color: var(--ink); font-size: 1.45rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow); }
+.nl-modal-close { position: absolute; top: 10px; right: 10px; z-index: 5; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(251,248,242,.94); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); }
 .nl-modal-close:hover { background: #fff; }
-.nl-modal-thanks p:not(.nl-modal-kicker) { margin: 0 0 20px; color: var(--ink-soft); line-height: 1.55; }
+.nl-modal-thanks { clear: none; }
 .nl-modal-thanks .btn { width: 100%; }
 @media (max-width: 720px) {
   .nl-modal { place-items: end center; padding: 0; }
-  .nl-modal-card { width: 100%; max-height: 88vh; grid-template-columns: 1fr; grid-template-rows: 118px minmax(0, 1fr); border-radius: 24px 24px 0 0; transform: translateY(100%); }
-  .nl-modal-media { min-height: 0; }
-  .nl-modal-media figcaption { left: 18px; bottom: 12px; font-size: .84rem; }
-  .nl-modal-media figcaption strong { font-size: 1rem; }
-  .nl-modal-badge { margin-bottom: 5px; }
-  .nl-modal-body { padding: 18px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .nl-modal-kicker { font-size: .62rem; margin-bottom: 8px; }
-  .nl-modal h3 { font-size: 1.36rem; margin-bottom: 12px; }
-  .nl-modal-list { gap: 5px; margin-bottom: 14px; }
-  .nl-modal-list li { font-size: .88rem; }
-  .nl-modal .nl-form input[type="email"], .nl-modal .nl-form .btn { min-height: 46px; }
-  .nl-modal .nl-legal { font-size: .68rem; }
-  .nl-modal-later { margin-top: 8px; }
+  .pc { width: 100%; max-height: 88vh; grid-template-columns: 1fr; grid-template-rows: 120px minmax(0, 1fr); border-radius: 22px 22px 0 0; transform: translateY(100%); }
+  .nl-modal.open .pc { transform: none; }
+  .pc-photo { margin: 0; min-height: 0; border-radius: 22px 22px 0 0; }
+  .pc-back { margin: 0; border: 0; padding: 18px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .pc-back::before { width: 92px; height: 18px; }
+  .pc-stamp { top: 70px; right: 18px; }
+  .pc-photo figcaption { right: 100px; font-size: .98rem; }
+  .pc-mark { display: none; }
+  .pc h3 { font-size: 1.45rem; }
+  .pc-msg { font-size: .98rem; margin-bottom: 12px; }
 }
-@media (max-width: 720px) and (max-height: 760px) { .nl-modal-list li:nth-child(3) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .nl-modal, .nl-modal-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nl-modal, .pc { transition: none; } }
 /* « Le mot de Jules » sans photo (le portrait est réservé à « Qui suis-je ») */
 .jules { grid-template-columns: 1fr; justify-items: start; }
 .jules-text { max-width: 760px; }
