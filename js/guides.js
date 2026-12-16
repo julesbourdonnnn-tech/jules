@@ -24,6 +24,51 @@
   // « Le coup de cœur du moment » : même règle que isCoupDeCoeur (js/core.js)
   const coupDeCoeur = (h) => !!h.coupDeCoeur;
 
+  /* ------------------------------------------------------------
+   *  CALENDRIER DES FÊTES (dates calculées : toujours à jour)
+   *  Les titres, descriptions et FAQ des guides de saison citent la
+   *  prochaine date de chaque fête ; le site étant régénéré tous les
+   *  deux jours par les commis, l'année change d'elle-même.
+   * ------------------------------------------------------------ */
+  const DAY = 864e5;
+  const dt = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
+  const addD = (d, n) => new Date(d.getTime() + n * DAY);
+  const today = () => { const n = new Date(); return dt(n.getFullYear(), n.getMonth() + 1, n.getDate()); };
+  const easter = (y) => { // algorithme de Meeus (calendrier grégorien)
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return dt(y, Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1);
+  };
+  const lastSunday = (y, m) => { const x = dt(y, m + 1, 0); return addD(x, -x.getUTCDay()); };
+  const nthWeekday = (y, m, wd, n) => { const x = dt(y, m, 1); return addD(x, ((wd - x.getUTCDay() + 7) % 7) + 7 * (n - 1)); };
+  const CAL = {
+    easter,
+    ascension: (y) => addD(easter(y), 39),
+    pentecostMonday: (y) => addD(easter(y), 50),
+    // Fête des mères : dernier dimanche de mai, ou premier dimanche de juin s'il tombe le jour de la Pentecôte
+    mothersDay: (y) => { const d = lastSunday(y, 5); return d.getTime() === addD(easter(y), 49).getTime() ? addD(d, 7) : d; },
+    fathersDay: (y) => nthWeekday(y, 6, 0, 3), // troisième dimanche de juin
+    heritageDays: (y) => nthWeekday(y, 9, 6, 3), // Journées du patrimoine : troisième week-end de septembre (samedi)
+    valentine: (y) => dt(y, 2, 14),
+    christmas: (y) => dt(y, 12, 25),
+    newYearsEve: (y) => dt(y, 12, 31),
+    allSaints: (y) => dt(y, 11, 1),
+  };
+  // Prochaine édition d'une fête : celle de cette année tant qu'elle n'est pas passée
+  const upcoming = (f, after = 1) => { const t = today(), y = t.getUTCFullYear(), a = f(y); return addD(a, after) >= t ? a : f(y + 1); };
+  const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const frDate = (d, { day = true, year = true } = {}) => `${day ? JOURS[d.getUTCDay()] + " " : ""}${d.getUTCDate() === 1 ? "1er" : d.getUTCDate()} ${MOIS[d.getUTCMonth()]}${year ? " " + d.getUTCFullYear() : ""}`;
+  const yearOf = (d) => d.getUTCFullYear();
+  const monthOf = (d) => d.getUTCMonth() + 1;
+  // Lieux saisonniers : ouverts pendant tous les mois demandés (h.infos.o = mois d'ouverture)
+  const openIn = (h, months) => { const o = h.infos && h.infos.o; return !o || months.every((m) => o.includes(m)); };
+  const openSome = (h, months) => { const o = h.infos && h.infos.o; return !o || months.some((m) => o.includes(m)); };
+  const equipOf = (h) => (h.infos && h.infos.e) || [];
+  const tagList = (h) => (global.NS && global.NS.tagsOf ? global.NS.tagsOf(h) : h.tags || []);
+  const favFirst = (a, b) => (b.review ? 1 : 0) - (a.review ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+  global.NS_CALENDAR = { ...CAL, upcoming, frDate, today };
+
   global.GUIDES = [
     {
       slug: "coups-de-coeur-de-jules",
@@ -553,10 +598,11 @@
     },
     {
       slug: "week-end-insolite-en-automne",
-      cat: "envie",
+      cat: "saison",
+      get next() { return upcoming((y) => dt(y, 9, 22), 70); },
       kicker: "Automne",
       short: "Week-end insolite en automne",
-      title: (n) => `Week-end insolite en automne : ${n} adresses pour savourer la saison`,
+      title: (n) => `Week-end insolite en automne ${yearOf(upcoming((y) => dt(y, 9, 22), 70))} : ${n} adresses pour savourer la saison`,
       description: "Forêts qui rougissent, vendanges, bains nordiques fumants et cheminées : mes adresses insolites préférées pour un week-end d'automne en France, de la Toussaint à novembre.",
       ids: ["cabane-du-perche", "loire-valley-lodges", "landifornia-lodge", "cabanes-du-goutty", "lieu-dieu", "sources-de-caudalie", "villa-la-coste", "domaine-des-etangs", "pella-roca", "nids-des-vosges", "domaine-du-chatelet", "dihan"],
       cover: "cabane-du-perche",
@@ -577,7 +623,8 @@
     },
     {
       slug: "nuit-insolite-en-hiver",
-      cat: "envie",
+      cat: "saison",
+      get next() { return upcoming((y) => dt(y, 1, 20), 60); },
       kicker: "Hiver",
       short: "Nuit insolite en hiver",
       title: (n) => `Nuit insolite en hiver : ${n} adresses cocon, entre neige et bain chaud`,
@@ -602,10 +649,11 @@
     },
     {
       slug: "nouvel-an-insolite",
-      cat: "envie",
+      cat: "saison",
+      get next() { return upcoming(CAL.newYearsEve); },
       kicker: "Nouvel An",
       short: "Nouvel An insolite",
-      title: (n) => `Nouvel An insolite : ${n} adresses pour changer d'année autrement`,
+      title: (n) => `Réveillon du Nouvel An ${yearOf(upcoming(CAL.newYearsEve))} : ${n} adresses pour changer d'année autrement`,
       description: "Igloo sur les pistes, refuge d'altitude, cabane avec bain nordique sous les étoiles, palais au cœur de Paris ou de Lyon : mes idées de nuits insolites pour fêter le Nouvel An en France.",
       ids: ["village-igloo-val-thorens", "refuge-de-solaise", "refuge-de-la-traye", "fermes-de-marie", "cabane-du-perche", "landifornia-lodge", "nids-des-vosges", "chateau-de-la-resle", "villa-rene-lalique", "cour-des-loges", "maison-souquet", "molitor"],
       cover: "refuge-de-la-traye",
@@ -627,10 +675,11 @@
     },
     {
       slug: "saint-valentin-nuit-insolite",
-      cat: "envie",
+      cat: "saison",
+      get next() { return upcoming(CAL.valentine); },
       kicker: "Saint-Valentin",
       short: "Saint-Valentin insolite",
-      title: (n) => `Saint-Valentin insolite : ${n} nuits romantiques pour le 14 février`,
+      title: (n) => `Saint-Valentin ${yearOf(upcoming(CAL.valentine))} : ${n} nuits romantiques pour le 14 février`,
       description: "Cabane avec jacuzzi privatif, bain nordique sous les étoiles, chalet-spa, hôtel secret à Paris : mes nuits insolites les plus romantiques pour fêter la Saint-Valentin en France.",
       ids: ["alpinest", "pella-roca", "loire-valley-lodges", "cabanes-du-moulin", "ecrin-d-auvergne", "landifornia-lodge", "cabane-du-perche", "nids-des-vosges", "hotel-particulier-montmartre", "maison-souquet", "cour-des-loges", "villa-rene-lalique"],
       cover: "alpinest",
@@ -1200,4 +1249,350 @@
     ["lyon", "train", 180], ["lyon", "voiture", 180],
     ["bordeaux", "train", 180], ["bordeaux", "voiture", 180],
   ].map(([c, mode, max]) => tripGuide(c, mode, max)));
+
+  /* ------------------------------------------------------------
+   *  GUIDES DES FÊTES ET DES SAISONS (rubrique « saison »)
+   *  Titres, descriptions et FAQ citent la prochaine date de chaque
+   *  fête (CAL). Les lieux saisonniers fermés à ces dates sont écartés
+   *  (h.infos.o = mois d'ouverture, tenus à jour par les commis).
+   * ------------------------------------------------------------ */
+  const wd = (d) => JOURS[d.getUTCDay()];
+  // Un jour férié et son éventuel pont
+  const pontOf = (d) => ({ 0: ", pas de pont", 6: ", pas de pont", 1: " : week-end de trois jours", 5: " : week-end de trois jours", 4: " : pont possible jusqu'au dimanche", 2: " : pont possible dès le samedi", 3: "" })[d.getUTCDay()];
+  const nearestCar = (h) => {
+    let best = null;
+    for (const c of ["paris", "lyon", "bordeaux"]) {
+      const v = tripOf(h, c, "voiture");
+      if (v && !inCityOf(h, c) && (!best || v < best[0])) best = [v, TRIP_CITY[c].name];
+    }
+    return best;
+  };
+  const budgetRange = (list) => {
+    const B = global.BUDGETS || {};
+    if (!list.length) return "";
+    const lo = B[Math.min(...list.map((h) => h.budget))], hi = B[Math.max(...list.map((h) => h.budget))];
+    return lo && hi ? (lo === hi ? lo.range : `de ${lo.range.replace(" la nuit", "")} à ${hi.range}`) : "";
+  };
+  const namesOf = (list, n = 4) => listFr(list.slice(0, n).map((h) => h.name));
+  const giftAnswer = "Choisissez une carte cadeau vendue sur le site officiel de l'établissement (montant libre ou séjour précis), souvent valable un an : la personne choisit ensuite la date qui lui convient. Mon guide « Offrir une nuit insolite » rassemble mes idées par budget.";
+  const noelGroup = (h) => (h.env === "montagne" ? 0 : h.region === "Grand Est" ? 1 : 2);
+
+  global.GUIDES.push(
+    {
+      slug: "noel-insolite",
+      cat: "saison",
+      get next() { return upcoming(CAL.christmas); },
+      kicker: "Noël",
+      short: "Noël insolite",
+      title: (n) => `Noël ${yearOf(upcoming(CAL.christmas))} : ${n} nuits insolites pour des fêtes magiques`,
+      get description() { return `Chalets sous la neige, cabanes près des marchés de Noël d'Alsace, Paris et Lyon illuminés : mes adresses ouvertes pour Noël ${yearOf(upcoming(CAL.christmas))}, et comment offrir une nuit.`; },
+      match: (h) => openIn(h, [12]) && (h.env === "montagne" || h.region === "Grand Est" || (h.env === "ville" && h.city !== "Marseille")),
+      sort: (a, b) => noelGroup(a) - noelGroup(b) || favFirst(a, b),
+      min: 4,
+      cover: "fermes-de-marie",
+      intro: [
+        "Noël est le plus beau moment pour une nuit hors du commun : un chalet sous la neige, une cabane dans les sapins des Vosges à une heure ou deux des marchés de Noël d'Alsace, ou un hôtel d'exception au cœur de Paris ou de Lyon illuminés.",
+        "Je n'ai retenu ici que des adresses ouvertes en décembre, en commençant par la montagne. Beaucoup affichent complet dès l'automne pour les fêtes : si vous visez le 24 ou le 25 décembre, réservez le plus tôt possible.",
+      ],
+      get faq() {
+        const d = upcoming(CAL.christmas);
+        const list = global.GUIDES.find((g) => g.slug === "noel-insolite").match;
+        const est = (global.HOTELS || []).filter((h) => list(h) && h.region === "Grand Est");
+        return [
+          [`Quel jour tombe Noël ${yearOf(d)} ?`, `Le 25 décembre ${yearOf(d)} tombe un ${wd(d)} ; le réveillon a lieu le ${frDate(addD(d, -1))}.`],
+          ["Ces adresses sont-elles ouvertes le soir du réveillon ?", "Elles sont ouvertes en décembre, mais certaines proposent un dîner de réveillon à menu imposé, ou ferment leur restaurant le 24 au soir. Vérifiez le programme des fêtes sur le site officiel avant de réserver."],
+          ...(est.length ? [["Où dormir près des marchés de Noël d'Alsace ?", `${namesOf(est)} ${est.length > 1 ? "sont" : "est"} à une heure ou deux de route des marchés de Noël de Strasbourg, Colmar ou des villages alsaciens.`]] : []),
+          ["Peut-on offrir une nuit pour Noël ?", giftAnswer],
+        ];
+      },
+      tips: [
+        "Pour le 24 et le 31 décembre, réservez dès septembre : ces dates partent en premier.",
+        "En montagne, vérifiez l'accès (équipements neige, navette, horaires des remontées) : la neige peut rallonger le trajet.",
+        "Demandez le programme des fêtes en réservant : dîner de réveillon, marché de Noël voisin, animations.",
+      ],
+    },
+    {
+      slug: "week-end-de-paques-insolite",
+      cat: "saison",
+      get next() { return upcoming(CAL.easter, 1); },
+      kicker: "Pâques",
+      short: "Pâques en famille",
+      title: (n) => `Week-end de Pâques ${yearOf(upcoming(CAL.easter, 1))} en famille : ${n} nuits insolites`,
+      get description() { const e = upcoming(CAL.easter, 1); return `Pâques ${yearOf(e)} tombe le ${frDate(e, { year: false })} : cabanes perchées, phare, nuits sur l'eau et refuges pour un long week-end en famille, dans des lieux ouverts à cette date.`; },
+      match: (h) => { const e = upcoming(CAL.easter, 1); return tagList(h).includes("famille") && openIn(h, [monthOf(e), monthOf(addD(e, 1))]); },
+      sort: favFirst,
+      min: 4,
+      cover: "nids-des-vosges",
+      get intro() {
+        const e = upcoming(CAL.easter, 1);
+        return [
+          "Le week-end de Pâques est l'un des premiers longs week-ends du printemps : trois jours, du samedi au lundi férié, souvent avec les premiers beaux jours. C'est le moment idéal pour embarquer les enfants dans une cabane perchée, une nuit sur l'eau ou un refuge encore enneigé.",
+          `Pâques ${yearOf(e)} tombe le ${frDate(e)}. Je n'ai gardé que des adresses qui accueillent les familles et qui sont ouvertes à cette date.`,
+        ];
+      },
+      get faq() {
+        const e = upcoming(CAL.easter, 1);
+        return [
+          [`Quand tombe Pâques en ${yearOf(e)} ?`, `Le dimanche de Pâques tombe le ${frDate(e)} ; le lundi ${frDate(addD(e, 1), { day: false })} est férié. Le week-end prolongé va donc du samedi ${frDate(addD(e, -1), { day: false })} au lundi.`],
+          ["Faut-il réserver longtemps à l'avance ?", "Oui : c'est l'un des week-ends les plus demandés du printemps, et les hébergements familiaux ont peu de places. Comptez un à deux mois à l'avance."],
+          ["Y a-t-il des animations pour les enfants à Pâques ?", "Certains domaines organisent une chasse aux œufs ou des activités le dimanche de Pâques : demandez-le en réservant."],
+        ];
+      },
+      tips: [
+        "Vérifiez la capacité : beaucoup de cabanes sont prévues pour deux, choisissez un hébergement adapté au nombre d'enfants.",
+        "Au printemps, les nuits restent fraîches : prévoyez des pulls, surtout dans les cabanes et en montagne.",
+        "Emportez des bottes : la campagne est souvent humide à cette saison.",
+      ],
+    },
+    {
+      slug: "pont-de-mai-insolite",
+      cat: "saison",
+      get next() { return upcoming(CAL.pentecostMonday); },
+      kicker: "Ponts de mai",
+      short: "Ponts de mai insolites",
+      title: (n) => `Ponts de mai ${yearOf(upcoming(CAL.pentecostMonday))} : ${n} nuits insolites à moins de 3 h de route`,
+      get description() { return `1er mai, 8 mai, Ascension, Pentecôte : les ponts de mai ${yearOf(upcoming(CAL.pentecostMonday))} et mes adresses insolites à moins de 3 h de Paris, Lyon ou Bordeaux, pour profiter sans passer le week-end sur la route.`; },
+      match: (h) => { const n = nearestCar(h); return openIn(h, [5]) && !!n && n[0] <= 180; },
+      sort: (a, b) => nearestCar(a)[0] - nearestCar(b)[0],
+      note: (h) => { const n = nearestCar(h); return n ? `À ${duree(n[0])} de ${n[1]} en voiture` : ""; },
+      min: 4,
+      cover: "loire-valley-lodges",
+      intro: [
+        "Mai est le plus beau mois pour les escapades : jours fériés en cascade, longues soirées, nature en fleurs. Encore faut-il ne pas passer son pont dans les bouchons.",
+        "J'ai retenu les adresses de ma sélection ouvertes en mai et situées à moins de 3 h de route de Paris, de Lyon ou de Bordeaux, classées de la plus proche à la plus lointaine.",
+      ],
+      get faq() {
+        const y = yearOf(upcoming(CAL.pentecostMonday));
+        const m1 = dt(y, 5, 1), m8 = dt(y, 5, 8), asc = CAL.ascension(y), pent = CAL.pentecostMonday(y);
+        return [
+          [`Quels sont les ponts de mai ${y} ?`, `En ${y}, le 1er mai tombe un ${wd(m1)}${pontOf(m1)} ; le 8 mai tombe un ${wd(m8)}${pontOf(m8)}. L'Ascension tombe le ${frDate(asc, { year: false })}, avec un pont possible jusqu'au dimanche ${frDate(addD(asc, 3), { day: false, year: false })}, et le lundi de Pentecôte le ${frDate(pent, { day: false, year: false })} : week-end de trois jours.`],
+          ["Comment sont calculés les temps de route ?", "Depuis le centre de la plus proche des trois villes (Paris, Lyon ou Bordeaux), avec OpenStreetMap, sans embouteillages. Les veilles de ponts sont des jours de forte circulation : gardez une bonne marge."],
+          ["Peut-on y aller en train ?", "Pour plusieurs adresses, oui : voyez sur chaque fiche la rubrique « Comment venir », avec le temps de train depuis Paris, Lyon et Bordeaux."],
+        ];
+      },
+      tips: [
+        "Partez tôt le matin du jour férié plutôt que la veille au soir : les départs du mercredi soir de l'Ascension comptent parmi les plus chargés de l'année.",
+        "Réservez dès février ou mars : les ponts de mai remplissent très vite les adresses qui n'ont que quelques chambres ou cabanes.",
+        "Pensez au train : plusieurs de ces adresses sont aussi à moins de 3 h en train, sans bouchons.",
+      ],
+    },
+    {
+      slug: "fete-des-meres-nuit-insolite",
+      cat: "saison",
+      get next() { return upcoming(CAL.mothersDay); },
+      kicker: "Fête des mères",
+      short: "Fête des mères : offrir une nuit",
+      title: (n) => `Fête des mères ${yearOf(upcoming(CAL.mothersDay))} : ${n} nuits d'exception à lui offrir`,
+      get description() { const d = upcoming(CAL.mothersDay); return `Fête des mères le ${frDate(d)} : spa dans un château, bain chaud face aux vignes, piscine Art déco à Paris. Mes idées de nuits hors du commun à offrir, avec carte cadeau.`; },
+      match: (h) => h.env !== "montagne" && (equipOf(h).includes("spa") || equipOf(h).includes("jacuzzi-privatif")) && ["chateau", "historique", "vignoble", "exception", "design", "mer", "moulin", "chalet"].includes(h.type),
+      sort: favFirst,
+      min: 4,
+      cover: "sources-de-caudalie",
+      intro: [
+        "Un bouquet se fane, une nuit hors du commun se raconte pendant des années. Pour la fête des mères, j'ai choisi des adresses où l'on prend soin de soi : un spa dans un château, un bain chaud face aux vignes, une piscine Art déco à Paris.",
+        "La plupart vendent des cartes cadeaux sur leur site officiel : vous offrez la nuit, elle choisit la date.",
+      ],
+      get faq() {
+        const d = upcoming(CAL.mothersDay);
+        const list = (global.HOTELS || []).filter(global.GUIDES.find((g) => g.slug === "fete-des-meres-nuit-insolite").match);
+        const r = budgetRange(list);
+        return [
+          [`Quand est la fête des mères ${yearOf(d)} ?`, `En France, la fête des mères ${yearOf(d)} tombe le ${frDate(d)}. Elle a lieu le dernier dimanche de mai, sauf quand ce jour coïncide avec la Pentecôte : elle est alors décalée au premier dimanche de juin.`],
+          ["Comment offrir une nuit sans connaître ses disponibilités ?", giftAnswer],
+          ...(r ? [["Quel budget prévoir ?", `Pour les adresses de ce guide, comptez ${r} pour deux personnes, selon le lieu et la saison. Le prix exact est sur le site officiel de chaque établissement.`]] : []),
+        ];
+      },
+      tips: [
+        "Achetez la carte cadeau sur le site officiel de l'hôtel : c'est le plus sûr, sans intermédiaire.",
+        "Vérifiez la durée de validité, et si les soins du spa sont compris ou à réserver à part.",
+        "Glissez la carte dans une enveloppe avec une photo du lieu : le cadeau commence dès l'ouverture.",
+      ],
+    },
+    {
+      slug: "fete-des-peres-nuit-insolite",
+      cat: "saison",
+      get next() { return upcoming(CAL.fathersDay); },
+      kicker: "Fête des pères",
+      short: "Fête des pères : une nuit à offrir",
+      title: (n) => `Fête des pères ${yearOf(upcoming(CAL.fathersDay))} : ${n} nuits insolites à lui offrir`,
+      get description() { const d = upcoming(CAL.fathersDay); return `Fête des pères le ${frDate(d)} : dormir dans un phare, au sommet du Pic du Midi, dans une voiture-lits de 1926 ou un château avec golf. Mes idées d'expériences à offrir.`; },
+      match: (h) => ["phare", "igloo", "etoiles", "train", "troglodyte", "moulin"].includes(h.type) || equipOf(h).includes("table-etoilee") || ["chateau-d-augerville", "refuge-du-montenvers"].includes(h.id),
+      sort: favFirst,
+      min: 4,
+      cover: "phare-de-kerbel",
+      intro: [
+        "Pour la fête des pères, offrez plutôt une histoire à raconter qu'un objet : une nuit en haut d'un phare, au sommet du Pic du Midi sous les étoiles, dans une voiture-lits de 1926 ou au bord de la Mer de Glace.",
+        "Ces adresses misent sur l'expérience : grands espaces, lieux chargés d'histoire, tables étoilées. De quoi marquer le coup, même pour celui qui dit qu'il ne veut rien.",
+      ],
+      get faq() {
+        const d = upcoming(CAL.fathersDay);
+        const star = (global.HOTELS || []).filter((h) => equipOf(h).includes("table-etoilee"));
+        return [
+          [`Quand est la fête des pères ${yearOf(d)} ?`, `En France, la fête des pères ${yearOf(d)} tombe le ${frDate(d)} : c'est toujours le troisième dimanche de juin.`],
+          ["Comment offrir une nuit insolite ?", giftAnswer],
+          ...(star.length ? [["Et pour un père qui aime la bonne table ?", `${namesOf(star)} ${star.length > 1 ? "ont" : "a"} une table étoilée par le guide Michelin : on dîne, puis on monte se coucher.`]] : []),
+        ];
+      },
+      tips: [
+        "Certaines expériences (Pic du Midi, phare, île) se réservent des mois à l'avance : offrez une carte cadeau, ou un bon pour une date à choisir ensemble.",
+        "Pour une nuit en altitude ou sur une île, renseignez-vous sur la politique de report en cas de mauvais temps.",
+        "Associez la nuit à une activité qu'il aime : golf, randonnée, visite de cave.",
+      ],
+    },
+    {
+      slug: "week-end-insolite-au-printemps",
+      cat: "saison",
+      get next() { return upcoming((y) => dt(y, 3, 20), 92); },
+      kicker: "Printemps",
+      short: "Week-end insolite au printemps",
+      title: (n) => `Week-end insolite au printemps ${yearOf(upcoming((y) => dt(y, 3, 20), 92))} : ${n} adresses au vert`,
+      description: "Châteaux de la Loire, caves troglodytes, cabanes au bord de l'eau, vignobles en fleurs : mes adresses insolites pour profiter du printemps, des ponts de mai aux longs week-ends de juin.",
+      match: (h) => h.env === "campagne" && openSome(h, [4, 5, 6]) && ["chateau", "historique", "troglodyte", "vignoble", "moulin", "eau", "cabane", "exception"].includes(h.type),
+      sort: favFirst,
+      min: 4,
+      cover: "demeure-de-la-vignole",
+      intro: [
+        "Le printemps est la saison des escapades à la campagne : les forêts reverdissent, les vignes bourgeonnent, et les jours rallongent assez pour profiter du lieu jusqu'au soir.",
+        "Châteaux, caves troglodytes, moulins, cabanes au bord de l'eau : ces adresses sont à leur meilleur d'avril à juin, avant l'affluence de l'été.",
+      ],
+      get faq() {
+        const y = yearOf(upcoming((yy) => dt(yy, 3, 20), 92));
+        return [
+          [`Quels sont les longs week-ends du printemps ${y} ?`, `Pâques (le lundi ${frDate(addD(CAL.easter(y), 1), { day: false })} est férié), l'Ascension (${frDate(CAL.ascension(y))}) et la Pentecôte (le lundi ${frDate(CAL.pentecostMonday(y), { day: false })} est férié). Réservez-les tôt : ce sont les plus demandés.`],
+          ["Les cabanes sont-elles ouvertes au printemps ?", "Certaines ferment l'hiver et rouvrent en mars ou en avril : je n'ai retenu ici que des adresses ouvertes au printemps. Vérifiez les dates exactes sur le site officiel."],
+        ];
+      },
+      tips: [
+        "Prévoyez un pull : au printemps, les soirées restent fraîches à la campagne.",
+        "Visez un week-end sans jour férié pour profiter du lieu au calme, et souvent à meilleur prix.",
+        "Profitez des jardins : c'est la saison des parcs de châteaux en fleurs.",
+      ],
+    },
+    {
+      slug: "vacances-d-ete-insolites",
+      cat: "saison",
+      get next() { return upcoming((y) => dt(y, 8, 31)); },
+      kicker: "Été",
+      short: "Vacances d'été insolites",
+      title: (n) => `Vacances d'été ${yearOf(upcoming((y) => dt(y, 8, 31)))} : ${n} nuits insolites au frais ou au bord de l'eau`,
+      description: "Piscine taillée dans la roche, villa sur sa presqu'île, phare, refuges d'altitude au frais, cabanes sur l'eau : mes adresses insolites ouvertes en juillet et en août.",
+      match: (h) => openIn(h, [7, 8]) && (h.env === "mer" || h.env === "montagne" || ["eau", "phare"].includes(h.type) || (equipOf(h).includes("piscine") && h.env !== "ville")),
+      sort: favFirst,
+      min: 4,
+      cover: "les-roches-rouges",
+      intro: [
+        "L'été, on cherche deux choses : de l'eau et de la fraîcheur. Ces adresses offrent l'une ou l'autre, souvent les deux : une piscine taillée dans la roche rouge de l'Esterel, une île au milieu de la baie de Morlaix, un refuge à près de 2 000 mètres où l'on dort sous la couette en plein mois d'août.",
+        "Je n'ai gardé que des lieux ouverts en juillet et en août. Ce sont les mois les plus demandés : réservez dès l'hiver.",
+      ],
+      get faq() {
+        const y = yearOf(upcoming((yy) => dt(yy, 8, 31)));
+        const j14 = dt(y, 7, 14), a15 = dt(y, 8, 15);
+        const alt = (global.HOTELS || []).filter((h) => h.env === "montagne" && openIn(h, [7, 8]));
+        return [
+          [`Quels sont les ponts de l'été ${y} ?`, `Le 14 juillet ${y} tombe un ${wd(j14)}${pontOf(j14)} ; le 15 août tombe un ${wd(a15)}${pontOf(a15)}.`],
+          ["Quand réserver pour juillet et août ?", "Le plus tôt possible : dès janvier pour les adresses du bord de mer et les petites cabanes, qui n'ont que quelques hébergements. En dernière minute, visez la montagne, et la semaine plutôt que le week-end."],
+          ...(alt.length ? [["Où dormir au frais quand il fait très chaud ?", `En altitude : ${namesOf(alt)} restent agréables au cœur de l'été.`]] : []),
+        ];
+      },
+      tips: [
+        "Partez dans le Sud ? Regardez la rubrique « Sur place » de chaque fiche : j'y indique la climatisation quand l'établissement la signale.",
+        "Réservez aussi votre table : l'été, les restaurants des hôtels du bord de mer affichent vite complet.",
+        "Pensez aux séjours en semaine : plus calmes, et plus faciles à réserver.",
+      ],
+    },
+    {
+      slug: "vacances-de-la-toussaint-insolites",
+      cat: "saison",
+      get next() { return upcoming(CAL.allSaints, 1); },
+      kicker: "Toussaint",
+      short: "Toussaint en famille",
+      title: (n) => `Vacances de la Toussaint ${yearOf(upcoming(CAL.allSaints, 1))} : ${n} nuits insolites en famille`,
+      get description() { return `Cabanes dans la forêt d'automne, phare, voiture-lits, cabanes sur l'eau : mes adresses insolites pour les vacances de la Toussaint ${yearOf(upcoming(CAL.allSaints, 1))} en famille, ouvertes à cette période.`; },
+      match: (h) => tagList(h).includes("famille") && openIn(h, [10, 11]),
+      sort: favFirst,
+      min: 4,
+      cover: "cabanes-du-goutty",
+      intro: [
+        "Les vacances de la Toussaint tombent au plus beau de l'automne : forêts rousses, brume sur les étangs, premières flambées. C'est le moment rêvé pour faire découvrir aux enfants une nuit dans une cabane, un phare ou une voiture-lits.",
+        "Je n'ai gardé que des adresses qui accueillent les familles et qui sont ouvertes fin octobre et début novembre.",
+      ],
+      get faq() {
+        const d = upcoming(CAL.allSaints, 1), y = yearOf(d), n11 = dt(y, 11, 11);
+        return [
+          [`Quand sont les vacances de la Toussaint ${y} ?`, `Elles durent deux semaines autour du 1er novembre, férié (un ${wd(d)} en ${y}), et concernent toute la France en même temps. Les dates exactes sont publiées sur le site du ministère de l'Éducation nationale.`],
+          ["Fait-il assez chaud pour dormir en cabane fin octobre ?", "Oui, à condition de choisir une cabane chauffée (poêle, chauffage ou bain chaud) : c'est précisé dans le descriptif de chaque lieu. Prévoyez des vêtements chauds pour les soirées."],
+          [`Et le pont du 11 novembre ${y} ?`, `Le 11 novembre ${y} tombe un ${wd(n11)}${pontOf(n11)}.`],
+        ];
+      },
+      tips: [
+        "Prévoyez bottes et vêtements chauds : les balades en forêt sont le meilleur moment de l'automne.",
+        "Réservez tôt : ces vacances concernent toute la France en même temps.",
+        "Pour Halloween, demandez si le domaine organise une animation pour les enfants.",
+      ],
+    },
+    {
+      slug: "nuit-de-noces-insolite",
+      cat: "envie",
+      kicker: "Nuit de noces",
+      short: "Nuit de noces insolite",
+      title: (n) => `Nuit de noces insolite : ${n} adresses pour commencer la vie à deux`,
+      description: "Château, villa face à la mer, cabane avec bain privatif, palace parisien : mes adresses d'exception pour une nuit de noces ou un voyage de noces en France.",
+      match: (h) => h.budget >= 3 && h.env !== "montagne" && h.type !== "igloo" && (equipOf(h).includes("jacuzzi-privatif") || equipOf(h).includes("spa")),
+      sort: favFirst,
+      min: 4,
+      cover: "cap-estel",
+      intro: [
+        "Après la fête, la parenthèse : une nuit de noces mérite un lieu à la hauteur. Ces adresses ont tout pour ça : du calme, de la beauté, un spa ou un bain rien qu'à deux, et un service attentif.",
+        "Elles conviennent aussi à un voyage de noces en France : enchaînez deux ou trois adresses, de la mer aux vignobles.",
+      ],
+      faq: [
+        ["Faut-il prévenir l'hôtel qu'il s'agit d'une nuit de noces ?", "Oui : les équipes aiment marquer le coup (une bouteille, un petit mot, parfois une plus belle chambre si elle est libre). Réservez en direct et précisez-le."],
+        ["Peut-on arriver tard le soir du mariage ?", "Prévenez l'établissement de votre heure d'arrivée : certains lieux isolés ferment l'accueil tôt et vous laisseront les clés ou un code d'accès."],
+      ],
+      tips: [
+        "Réservez la nuit dès que la date du mariage est fixée : les samedis de mai à septembre partent vite.",
+        "Choisissez une adresse à moins d'une heure de la salle de réception pour la nuit même.",
+        "Pour un voyage de noces, alternez une adresse très calme et une adresse avec spa ou table étoilée.",
+      ],
+    },
+  );
+
+  /* ------------------------------------------------------------
+   *  « EN CE MOMENT » (bloc de l'accueil) : la fête ou la saison du jour.
+   *  Le premier moment dont la période contient la date du jour l'emporte.
+   *  t = date du jour (minuit UTC), y = année en cours.
+   * ------------------------------------------------------------ */
+  const within = (t, a, b) => t >= a && t <= b;
+  global.SEASONS = [
+    { guide: "nouvel-an-insolite", when: (t, y) => within(t, dt(y, 12, 26), dt(y, 12, 31)), kicker: "Nouvel An", title: "Changer d'année dans un lieu hors du commun",
+      text: "Refuge au-dessus des nuages, igloo, cabane avec bain nordique ou palais en ville : mes idées pour un réveillon qu'on n'oublie pas." },
+    { guide: "noel-insolite", when: (t, y) => within(t, dt(y, 11, 15), dt(y, 12, 25)), kicker: (y) => `Noël ${y}`, title: "Noël dans un lieu hors du commun",
+      text: "Chalets sous la neige, cabanes près des marchés de Noël d'Alsace, Paris et Lyon illuminés : mes adresses ouvertes pour les fêtes. Et pour l'offrir, une carte cadeau fait le plus beau des cadeaux." },
+    { guide: "saint-valentin-nuit-insolite", when: (t, y) => within(t, dt(y, 1, 15), dt(y, 2, 14)), kicker: "Saint-Valentin", title: "Une nuit inoubliable pour la Saint-Valentin",
+      text: "Cabanes avec jacuzzi, bains nordiques sous les étoiles, petits hôtels secrets : mes adresses les plus romantiques. Réservez vite, elles partent en premier." },
+    { guide: "week-end-de-paques-insolite", when: (t, y) => within(t, addD(CAL.easter(y), -28), addD(CAL.easter(y), 1)), kicker: (y) => `Pâques ${y}`, title: "Un long week-end de Pâques en famille",
+      text: (y) => `Pâques tombe le ${frDate(CAL.easter(y), { year: false })} : cabanes perchées, phare, nuits sur l'eau, mes adresses ouvertes ce week-end-là et qui accueillent les enfants.` },
+    { guide: "fete-des-meres-nuit-insolite", when: (t, y) => within(t, addD(CAL.mothersDay(y), -21), CAL.mothersDay(y)), kicker: "Fête des mères", title: "Offrez-lui une nuit hors du commun",
+      text: (y) => `Le ${frDate(CAL.mothersDay(y), { year: false })}, offrez un souvenir plutôt qu'un objet : spa dans un château, bain chaud face aux vignes. Mes idées, et comment l'offrir simplement.` },
+    { guide: "pont-de-mai-insolite", when: (t, y) => within(t, addD(CAL.easter(y), 2), CAL.pentecostMonday(y)), kicker: (y) => `Ponts de mai ${y}`, title: "Les ponts de mai, à moins de 3 h de route",
+      text: "1er mai, 8 mai, Ascension, Pentecôte : mes adresses ouvertes en mai, à moins de 3 h de Paris, de Lyon ou de Bordeaux." },
+    { guide: "fete-des-peres-nuit-insolite", when: (t, y) => within(t, addD(CAL.fathersDay(y), -21), CAL.fathersDay(y)), kicker: "Fête des pères", title: "Pour lui, une nuit à raconter",
+      text: (y) => `Le ${frDate(CAL.fathersDay(y), { year: false })}, offrez une expérience : dormir dans un phare, au sommet du Pic du Midi ou dans une voiture-lits de 1926.` },
+    { guide: "vacances-d-ete-insolites", when: (t, y) => within(t, addD(CAL.fathersDay(y), 1), dt(y, 8, 31)), kicker: (y) => `Été ${y}`, title: "L'été au frais ou au bord de l'eau",
+      text: "Piscines taillées dans la roche, îles, phares, refuges d'altitude où l'on dort sous la couette en août : mes adresses ouvertes cet été.",
+      match: (h) => openIn(h, [7, 8]) && (h.env === "mer" || ["eau", "bulle", "phare"].includes(h.type)) },
+    { guide: "dormir-dans-un-monument-historique", when: (t, y) => within(t, dt(y, 9, 1), addD(CAL.heritageDays(y), 1)), kicker: (y) => `Journées du patrimoine ${y}`, title: "Et si vous dormiez dans un monument ?",
+      text: (y) => `Les Journées du patrimoine ont lieu en général le troisième week-end de septembre (les ${CAL.heritageDays(y).getUTCDate()} et ${addD(CAL.heritageDays(y), 1).getUTCDate()} septembre en ${y}). Pour aller plus loin, passez la nuit dans une abbaye royale, dans les remparts du Mont-Saint-Michel ou dans l'Hôtel-Dieu de Lyon.` },
+    { guide: "vacances-de-la-toussaint-insolites", when: (t, y) => within(t, dt(y, 10, 1), dt(y, 11, 2)), kicker: (y) => `Toussaint ${y}`, title: "Les vacances de la Toussaint en famille",
+      text: "Cabanes dans la forêt d'automne, phare, nuits sur l'eau : mes adresses ouvertes pendant les vacances de la Toussaint, qui accueillent les enfants." },
+    { guide: "week-end-insolite-en-automne", when: (t, y) => within(t, dt(y, 9, 1), dt(y, 11, 14)), kicker: (y) => `Automne ${y}`, title: "L'automne au chaud, les pieds dans un bain",
+      text: "Bains nordiques fumants, forêts qui rougissent, cheminées qui crépitent : mes adresses pour savourer la belle saison des cabanes.",
+      // Hors montagne : entre deux saisons, beaucoup de refuges et chalets sont fermés
+      match: (h) => h.env !== "ville" && h.env !== "montagne" && openIn(h, [10]) && (tagList(h).includes("spa-prive") || (tagList(h).includes("bien-etre") && ["cabane", "chalet", "chateau", "vignoble"].includes(h.type))) },
+    { guide: "nuit-insolite-en-hiver", when: (t, y) => t >= dt(y, 12, 1) || t <= dt(y, 3, 20), kicker: (y, t) => `Hiver ${monthOf(t) === 12 ? y + 1 : y}`, title: "L'hiver au-dessus des nuages",
+      text: "Igloos sur les pistes, refuges qu'on rejoint en raquettes, chalets au coin du feu : la montagne comme on en rêve.",
+      match: (h) => (h.env === "montagne" || h.type === "igloo") && openSome(h, [1, 2]) },
+    { guide: "week-end-insolite-au-printemps", when: () => true, kicker: (y) => `Printemps ${y}`, title: "Le printemps à la campagne",
+      text: "Châteaux, vignobles, moulins et falaises de tuffeau : les ponts de mai et les longs week-ends de juin se vivent au vert." },
+  ];
 })(typeof window !== "undefined" ? window : globalThis);

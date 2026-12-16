@@ -247,57 +247,14 @@
      EN CE MOMENT : une sélection qui change avec le calendrier
      ============================================================ */
   const guideBySlug = (slug) => (window.GUIDES || []).find((g) => g.slug === slug);
+  // Le calendrier des fêtes et des saisons est défini dans js/guides.js (window.SEASONS) :
+  // le premier moment en cours dont le guide a des adresses l'emporte.
   function currentSeason(d = new Date()) {
-    const m = d.getMonth() + 1, day = d.getDate(), y = d.getFullYear();
-    const has = (h, t) => tagsOf(h).includes(t);
-    // Fête des mères : dernier dimanche de mai (sauf Pentecôte : on reste simple)
-    const lastSundayMay = (() => { const x = new Date(y, 4, 31); x.setDate(31 - x.getDay()); return x.getDate(); })();
-    // Saint-Valentin : on en parle dès mi-janvier, quand les couples réservent
-    if ((m === 1 && day >= 15) || (m === 2 && day <= 14)) return {
-      kicker: "Saint-Valentin", title: "Une nuit inoubliable pour la Saint-Valentin",
-      text: "Cabanes avec jacuzzi, bains nordiques sous les étoiles, petits hôtels secrets : mes adresses les plus romantiques. Réservez vite, elles partent en premier.",
-      guide: guideBySlug("saint-valentin-nuit-insolite") ? "saint-valentin-nuit-insolite" : "nuit-insolite-en-amoureux",
-    };
-    if (m === 5 && day >= 8 && day <= lastSundayMay) return {
-      kicker: "Fête des mères", title: "Offrez-lui une nuit hors du commun",
-      text: "Un cadeau qu'on n'oublie pas : une nuit dans un lieu extraordinaire. Mes idées, et comment l'offrir simplement.",
-      guide: "offrir-une-nuit-insolite",
-    };
-    if (m === 12 && day <= 24) return {
-      kicker: "Noël", title: "Et si vous offriez une nuit insolite ?",
-      text: "Sous le sapin, une nuit dans une bulle, un phare ou une cabane-spa : mes idées cadeaux pour tous les budgets.",
-      guide: "offrir-une-nuit-insolite",
-    };
-    if (m === 12 && day >= 25) return {
-      kicker: "Nouvel An", title: "Changer d'année dans un lieu hors du commun",
-      text: "Refuge au-dessus des nuages, igloo, cabane avec bain nordique ou palais en ville : mes idées pour un réveillon qu'on n'oublie pas.",
-      guide: "nouvel-an-insolite",
-    };
-    if (m >= 9 && m <= 11) return {
-      kicker: `Automne ${y}`, title: "L'automne au chaud, les pieds dans un bain",
-      text: "Bains nordiques fumants, forêts qui rougissent, cheminées qui crépitent : mes adresses pour savourer la belle saison des cabanes.",
-      guide: "week-end-insolite-en-automne",
-      // Hors montagne : entre deux saisons, beaucoup de refuges et chalets sont fermés
-      match: (h) => h.env !== "ville" && h.env !== "montagne" && (has(h, "spa-prive") || (has(h, "bien-etre") && ["cabane", "chalet", "chateau", "vignoble"].includes(h.type))),
-    };
-    if (m === 12 || m <= 3) return {
-      kicker: `Hiver ${m === 12 ? y + 1 : y}`, title: "L'hiver au-dessus des nuages",
-      text: "Igloos sur les pistes, refuges qu'on rejoint en raquettes, chalets au coin du feu : la montagne comme on en rêve.",
-      guide: "nuit-insolite-en-hiver",
-      match: (h) => h.env === "montagne" || h.type === "igloo",
-    };
-    if (m >= 4 && m <= 6) return {
-      kicker: `Printemps ${y}`, title: "Le printemps à la campagne",
-      text: "Châteaux, vignobles, moulins et falaises de tuffeau : les ponts de mai et les longs week-ends de juin se vivent au vert.",
-      guide: "dormir-dans-un-chateau",
-      match: (h) => h.env === "campagne" && ["chateau", "historique", "troglodyte", "vignoble", "moulin", "eau"].includes(h.type),
-    };
-    return {
-      kicker: `Été ${y}`, title: "L'été au bord de l'eau",
-      text: "Piscines taillées dans la roche, îles privées, cabanes sur l'étang, bulles pour les nuits d'étoiles filantes : vive l'été.",
-      guide: "hotels-insolites-bord-de-mer",
-      match: (h) => h.env === "mer" || ["eau", "bulle", "phare"].includes(h.type),
-    };
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), y = d.getFullYear();
+    const v = (x) => (typeof x === "function" ? x(y, t) : x);
+    const usable = (s) => { const g = guideBySlug(s.guide); return g && (s.match ? HOTELS.some(s.match) : window.NS.guideHotels(g).length); };
+    const S = (window.SEASONS || []).find((s) => s.when(t, y) && usable(s)) || { guide: "coups-de-coeur-de-jules", kicker: "En ce moment", title: "Mes envies du moment", text: "" };
+    return { kicker: v(S.kicker), title: v(S.title), text: v(S.text), guide: S.guide, match: S.match };
   }
   function renderSeason() {
     const box = $("#season-grid");

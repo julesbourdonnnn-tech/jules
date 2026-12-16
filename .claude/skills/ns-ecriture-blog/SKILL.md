@@ -30,6 +30,7 @@ description: Plume et ligne éditoriale de Nuits Singulières (nuitsinguliere.co
 **Guide (js/guides.js)** : intro de 2 ou 3 phrases à la première personne qui pose l'envie, puis la sélection ; les adresses testées en premier ; un conseil pratique par adresse. Titre avec le mot-clé principal (« hôtel insolite près de Lyon ») et la promesse.
 
 **Lettre mensuelle (Brevo)** : objet de moins de 45 caractères, une ouverture personnelle (où je suis allé ce mois-ci), 1 avis testé mis en avant, 2 ou 3 adresses repérées, 1 conseil de saison, signature « Jules ». Lien de désinscription obligatoire.
+**Calendrier** : chaque lettre mensuelle et chaque publication s'appuient sur la prochaine fête ou saison (Noël, Saint-Valentin, Pâques, ponts de mai, fête des mères et des pères, été, Toussaint…) et renvoient vers son guide (rubrique « saison » de `js/guides.js`, dates calculées par `CAL`). On en parle 4 à 6 semaines avant la date, quand les lecteurs réservent. La lettre s'appelle « La lettre de Jules » et se présente comme une carte postale : un lieu qui m'a marqué, la chambre à demander, les nouvelles adresses du mois.
 
 **Instagram** : première ligne qui accroche (l'image racontée), 3 à 5 lignes, le conseil, l'établissement tagué, mention « séjour offert » si c'est le cas, lien en bio.
 

@@ -81,6 +81,14 @@ Chaque fiche affiche « Sur place » (équipements) et « Comment venir » (trai
   Pour une ligne de ton lot : cherche le trajet le plus rapide habituel (SNCF Connect, comparateurs) jusqu'à la gare indiquée dans `gare`, correspondances comprises. Si deux sources concordent ou si SNCF Connect le donne, mets `min`, `via` (en clair : « TGV direct Paris-Montparnasse, 2 h 08 »), `source` et `sur: true`. Une gare plus pratique ? Change `gare` (nom, lat, lng) : les temps de route se recalculent seuls.
 - **Ne touche pas** aux temps en voiture (`data/trajets-voiture.json`, calculés par l'Action « Trajets ») ni au champ `around` des fiches testées (les adresses de Jules).
 
+## 4 ter. Calendrier des fêtes (à chaque passage, 5 minutes)
+
+Le site suit l'année tout seul : les guides des fêtes et des saisons (rubrique « saison » de `js/guides.js` : Noël, Nouvel An, Saint-Valentin, Pâques, ponts de mai, fête des mères, fête des pères, printemps, été, Journées du patrimoine, Toussaint, automne, hiver) citent la prochaine date de chaque fête, et le bloc « En ce moment » de l'accueil change de thème selon `window.SEASONS`. Ton rôle : que ces pages disent vrai.
+- **Mois d'ouverture** : pour chaque établissement de ton lot qui ferme une partie de l'année, renseigne dans `data/hotels-infos.json` le champ `ouvert` (mois d'ouverture complète, de 1 à 12) et `ouvert_note` (dates et source). Un lieu fermé en décembre sort ainsi tout seul du guide de Noël. Mets à jour ces champs quand les dates de la nouvelle saison sont annoncées.
+- **6 à 8 semaines avant chaque fête**, en plus de ton lot, vérifie les adresses du guide correspondant (`node -e` sur `C.guideHotels`) : ouvertes à la date ? programme spécial (réveillon, marché de Noël voisin, chasse aux œufs, Fête des Lumières à Lyon) ? Publie ce qui est confirmé en actualité `evenement`, avec une date de fin (`until`) le lendemain de la fête.
+- Signale à Jules dans le compte rendu la prochaine fête et sa date, pour qu'il prépare la lettre du mois et ses publications.
+- Ne change ni les dates calculées (`CAL` dans `js/guides.js`) ni les textes des guides : s'ils te semblent faux, signale-le.
+
 ## 5. Contrôler et publier
 
 ```bash

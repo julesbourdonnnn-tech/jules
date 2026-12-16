@@ -1,5 +1,5 @@
 {
- "_doc": "Équipements vérifiés, gare la plus pratique, temps de train sourcés et accès particuliers de chaque établissement. Tenu à jour par les commis (compétence ns-commis-veille). equip : vocabulaire fixe (voir EQUIP dans js/core.js). train.<ville> = { min, via, source } jusqu'à la gare ; le dernier trajet gare → établissement et les temps en voiture viennent de data/trajets-voiture.json (calcul automatique).",
+ "_doc": "Équipements vérifiés, gare la plus pratique, temps de train sourcés et accès particuliers de chaque établissement. Tenu à jour par les commis (compétence ns-commis-veille). equip : vocabulaire fixe (voir EQUIP dans js/core.js). train.<ville> = { min, via, source } jusqu'à la gare ; le dernier trajet gare → établissement et les temps en voiture viennent de data/trajets-voiture.json (calcul automatique). ouvert = mois d'ouverture complète (1 à 12) des lieux saisonniers, avec ouvert_note : sert aux guides des fêtes et des saisons pour ne jamais proposer un lieu fermé.",
  "hotels": {
   "loire-valley-lodges": {
    "equip": [
@@ -126,7 +126,17 @@
     "https://en.francevelotourisme.com/accommodation/lodgings-and-furnished-rentals/cabanes-grands-lacs",
     "https://lefooding.com/hotels/hotel-coucoo-grands-lacs-chassey-les-montbozon"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ouvert_note": "Saison 2026 : du 20 mars au 21 novembre."
   },
   "dihan": {
    "equip": [
@@ -251,7 +261,20 @@
     "https://atlantic-loire-valley.com/accommodation/hotels/rocaminori-troglo-hotel",
     "https://www.expedia.com/Louresse-Rochemenier-Hotels-Hotel-Rocaminori.h15871992.Hotel-Information"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "ouvert_note": "Ouverture 2026 : du 11 janvier au 23 décembre."
   },
   "fontevraud-l-ermitage": {
    "equip": [
@@ -419,7 +442,14 @@
     "https://www.saint-raphael.com/en/accommodation/hotel/saint-raphael/les-roches-rouges-639135/",
     "https://www.myboutiquehotel.com/fr/boutique-hotels-saint-raphael/hotel-les-roches-rouges.html"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "ouvert_note": "Ouverture saisonnière : environ du 7 mai au 10 octobre (2026)."
   },
   "auberge-saint-pierre": {
    "equip": [
@@ -576,7 +606,17 @@
     "https://fr.gaultmillau.com/en/hotels/le-refuge-de-solaise",
     "https://booking.com/hotel/fr/le-refuge-de-solaise-val-d-isere.html"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    12
+   ],
+   "ouvert_note": "Saisons de ski et d'été à Val-d'Isère (à confirmer par les commis)."
   },
   "village-igloo-val-thorens": {
    "equip": [
@@ -610,7 +650,14 @@
     "https://www.staycation.co/fr/hotels/village-igloo-val-thorens-1930",
     "https://www.sport-decouverte.com/soiree-nuit-igloo-val-thorens.html"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "ouvert_note": "Saison d'hiver uniquement : de fin décembre à mi-avril."
   },
   "alpinest": {
    "equip": [
@@ -954,7 +1001,15 @@
     "https://fr.gaultmillau.com/en/hotels/hotel-casadelmar-20137",
     "https://www.virtuoso.com/hotels/6673269/casadelmar"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "ouvert_note": "Hôtel saisonnier : de fin avril à début octobre (Michelin)."
   },
   "la-coorniche": {
    "equip": [
@@ -1114,7 +1169,18 @@
     "https://fr.gaultmillau.com/fr/hotels/refuge-de-la-traye",
     "https://www.savoie-mont-blanc.com/?p=757124"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    12
+   ],
+   "ouvert_note": "Fermé en mai-juin et en octobre-novembre."
   },
   "refuge-chez-la-tante": {
    "equip": [
@@ -1150,7 +1216,16 @@
     "https://tourism.saintgervais.com/i-want-to/sleeping/hotels/refuge-chez-la-tante-mont-darbois-saint-gervais-les-bains-en-5929757/",
     "https://hautesavoiemontblanc-tourisme.com/offres/refuge-chez-la-tante-mont-darbois-saint-gervais-les-bains-fr-5989398/"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    12
+   ],
+   "ouvert_note": "Saisons 2026 : 1er janvier-22 mars et 27 juin-30 août ; dates de l'hiver 2026-2027 à confirmer."
   },
   "molitor": {
    "equip": [
@@ -1399,7 +1474,18 @@
     "https://www.baiedemorlaix.bzh/en/discover/ile-louet/",
     "https://www.baiedemorlaix.bzh/en/activite/transfert-vers-lile-louet-par-carantec-nautisme-ascbre029v53xcoz-2/"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ouvert_note": "Séjours 2027 : de début mars à fin octobre."
   },
   "cap-estel": {
    "equip": [
@@ -1436,7 +1522,15 @@
     "https://www.explorenicecotedazur.com/restaurant/la-table-du-cap-estel/",
     "https://provence-alpes-cotedazur.com/sejourner/hebergements/tous-les-hebergements/hotels/hotel-cap-estel-eze-fr-2884637/"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "ouvert_note": "Hôtel saisonnier : du 18 avril au 25 septembre (2026)."
   },
   "relais-de-chambord": {
    "equip": [
@@ -1860,7 +1954,19 @@
     "https://murtoli.com/en/hotel-1",
     "https://www.visit-corsica.com/en/Mon-sejour/Hebergement/Hotels/DOMAINE-DE-MURTOLI"
    ],
-   "verifie": "2026-11-27"
+   "verifie": "2026-11-27",
+   "ouvert": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "ouvert_note": "Ouvert d'avril à décembre."
   },
   "villa-la-coste": {
    "equip": [

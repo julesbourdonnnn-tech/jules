@@ -43,6 +43,8 @@ function compactInfos(id) {
     if (tr && typeof tr.min === "number") t[c] = [tr.min, !inTown && typeof r.gare === "number" ? r.gare : 0, tr.sur ? 1 : 0];
   }
   if (Object.keys(t).length) out.t = t;
+  // Mois d'ouverture des lieux saisonniers (guides des fêtes et des saisons)
+  if (Array.isArray(i.ouvert) && i.ouvert.length && i.ouvert.length < 12) out.o = i.ouvert;
   if (!CORSE(i)) {
     const v = {};
     for (const c of ["paris", "lyon", "bordeaux"]) if (typeof r[c] === "number") v[c] = r[c];
@@ -342,7 +344,15 @@ function hotelPage(h) {
   const title = `${h.name} (${h.city}) : nuit insolite, ${T.label.toLowerCase()} | ${CONFIG.siteName}`;
   const description = clip(`${h.tagline}. ${h.description[0]}`);
   const allGuides = C.guidesFor(h);
-  const guides = allGuides.filter((g) => g.cat !== "ville");
+  // Au plus 8 guides : les fêtes qui approchent (moins de 4 mois) d'abord, puis les plus précis
+  const soon = (g) => g.cat === "saison" && g.next && g.next.getTime() - Date.now() < 120 * 864e5;
+  const RANK = { lieu: 0, envie: 1, region: 2, trajet: 3, saison: 4 };
+  const allOther = allGuides.filter((g) => g.cat !== "ville");
+  const guides = [
+    ...allOther.filter(soon).sort((a, b) => a.next - b.next).slice(0, 2),
+    ...allOther.filter((g) => !soon(g)).sort((a, b) => (RANK[a.cat] ?? 2) - (RANK[b.cat] ?? 2) + (a.cat === "saison" && b.cat === "saison" ? a.next - b.next : 0)),
+  ].slice(0, 8);
+  const moreGuides = allOther.length - guides.length;
   const cityGuides = allGuides.filter((g) => g.cat === "ville").sort((a, b) => C.distanceKm(a.city, h) - C.distanceKm(b.city, h));
   const tags = C.tagsOf(h);
   const faq = hotelFaq(h);
@@ -505,6 +515,7 @@ function hotelPage(h) {
         <section class="in-guides reveal">
           <h2>Cette adresse figure dans mes guides</h2>
           <ul>${guides.map((g) => `<li><a href="${C.guideUrl(g)}">${e(C.guideTitle(g))} →</a></li>`).join("")}</ul>
+          ${moreGuides > 0 ? `<p class="in-more"><a href="../guides/index.html">Et ${moreGuides} autre${moreGuides > 1 ? "s" : ""} guide${moreGuides > 1 ? "s" : ""} : tous mes guides →</a></p>` : ""}
           ${cityGuides.length ? `<p class="in-cities">Idéal pour un week-end depuis ${cityGuides.map((g) => `<a href="${C.guideUrl(g)}">${e(g.city.name)}</a> <span>(${Math.max(5, Math.round(C.distanceKm(g.city, h) / 5) * 5)} km)</span>`).join(", ")}.</p>` : ""}
         </section>` : ""}
 
@@ -734,8 +745,10 @@ function guidesIndexPage() {
     </section>
     <section class="section container guides-index">
       <p class="lead guides-lead">Hôtels insolites, cabanes perchées, bulles, phares, châteaux ou refuges d'altitude : mes guides rassemblent les adresses les plus extraordinaires de France par envie, par type de lieu et par région, avec des conseils pour bien choisir et bien réserver.</p>
-      ${[["envie", "Par envie et par occasion"], ["lieu", "Par type de lieu"], ["region", "Par région"], ["trajet", "Selon votre temps de trajet"], ["ville", "Près de chez vous"]].map(([k, label]) => {
-        const list = visible.filter((g) => (g.cat || "envie") === k);
+      ${[["saison", "Selon la saison et les fêtes"], ["envie", "Par envie et par occasion"], ["lieu", "Par type de lieu"], ["region", "Par région"], ["trajet", "Selon votre temps de trajet"], ["ville", "Près de chez vous"]].map(([k, label]) => {
+        let list = visible.filter((g) => (g.cat || "envie") === k);
+        // Fêtes et saisons : la prochaine date d'abord
+        if (k === "saison") list = list.slice().sort((a, b) => (a.next ? a.next.getTime() : Infinity) - (b.next ? b.next.getTime() : Infinity));
         return list.length ? `
       <h2 class="guides-cat">${label}</h2>
       <div class="guide-grid">${list.map(C.guideCard).join("")}</div>` : "";
