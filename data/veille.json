@@ -3,11 +3,11 @@
   "hotels": {
     "alpinest": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "auberge-saint-pierre": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "cabanes-des-grands-lacs": {
       "news": [
@@ -18,31 +18,31 @@
           "source": "https://www.cabanesdesgrandslacs.com/en/contact-access"
         }
       ],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "cabanes-lacustra": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "nids-des-vosges": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "cap-estel": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "casadelmar": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "chateau-d-augerville": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "chateau-de-la-resle": {
       "news": [],
-      "checked": "2026-12-07"
+      "checked": "2026-12-19"
     },
     "chateau-de-la-treyne": {
       "news": [],
@@ -268,7 +268,7 @@
       "news": []
     },
     "villa-rene-lalique": {
-      "checked": "2026-12-05",
+      "checked": "2026-12-19",
       "news": []
     },
     "village-igloo-val-thorens": {
