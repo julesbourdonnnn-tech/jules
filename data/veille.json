@@ -46,22 +46,22 @@
     },
     "chateau-de-la-treyne": {
       "news": [],
-      "checked": "2026-12-09"
+      "checked": "2026-12-21"
     },
     "cour-des-loges": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "dihan": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "domaine-de-murtoli": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "domaine-des-etangs": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": [
         {
           "date": "2026-11-27",
@@ -72,19 +72,19 @@
       ]
     },
     "domaine-du-chatelet": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "ecrin-d-auvergne": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "fontevraud-l-ermitage": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "hotel-de-la-cite-carcassonne": {
-      "checked": "2026-12-09",
+      "checked": "2026-12-21",
       "news": []
     },
     "hotel-le-corbusier": {
@@ -272,7 +272,7 @@
       "news": []
     },
     "village-igloo-val-thorens": {
-      "checked": "2026-12-07",
+      "checked": "2026-12-21",
       "news": []
     }
   }
