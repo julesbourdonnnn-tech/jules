@@ -392,8 +392,8 @@
   "date": "2026-12-23"
  },
  "hotels/refuge-de-solaise.html": {
-  "hash": "08559e615388",
-  "date": "2026-12-16"
+  "hash": "9bd0dd2c967e",
+  "date": "2026-12-25"
  },
  "hotels/village-igloo-val-thorens.html": {
   "hash": "70f05cc67f36",
@@ -404,8 +404,8 @@
   "date": "2026-12-19"
  },
  "hotels/cabanes-du-moulin.html": {
-  "hash": "9f4e5ce94d4a",
-  "date": "2026-12-16"
+  "hash": "e5e464b72a42",
+  "date": "2026-12-25"
  },
  "hotels/troglododo.html": {
   "hash": "44ddc6dbafc1",
@@ -420,8 +420,8 @@
   "date": "2026-12-21"
  },
  "hotels/fermes-de-marie.html": {
-  "hash": "97a2ee87a685",
-  "date": "2026-12-16"
+  "hash": "689b2e1df749",
+  "date": "2026-12-25"
  },
  "hotels/chateau-de-la-resle.html": {
   "hash": "6b19efd9117b",
@@ -472,8 +472,8 @@
   "date": "2026-12-21"
  },
  "hotels/grand-controle-versailles.html": {
-  "hash": "ebd20b87388c",
-  "date": "2026-12-16"
+  "hash": "e5f68924884b",
+  "date": "2026-12-25"
  },
  "hotels/ile-louet.html": {
   "hash": "14b2d89cbcce",
@@ -492,12 +492,12 @@
   "date": "2026-12-23"
  },
  "hotels/moulin-du-roc.html": {
-  "hash": "7238255f3ebb",
-  "date": "2026-12-16"
+  "hash": "ce493c7e73e0",
+  "date": "2026-12-25"
  },
  "hotels/bulles-de-savoie.html": {
-  "hash": "0c5c5b805331",
-  "date": "2026-12-16"
+  "hash": "1f998e7dcd3b",
+  "date": "2026-12-25"
  },
  "hotels/cabanes-lacustra.html": {
   "hash": "ebb3f7d01084",
@@ -536,8 +536,8 @@
   "date": "2026-12-16"
  },
  "hotels/cabanes-de-blanche.html": {
-  "hash": "474e4abe0db9",
-  "date": "2026-12-16"
+  "hash": "ecddce14c7c4",
+  "date": "2026-12-25"
  },
  "hotels/lieu-dieu.html": {
   "hash": "14ca759bfb39",
@@ -548,8 +548,8 @@
   "date": "2026-12-19"
  },
  "hotels/cabanes-du-goutty.html": {
-  "hash": "d936e98d718b",
-  "date": "2026-12-16"
+  "hash": "3c93226f4f86",
+  "date": "2026-12-25"
  },
  "hotels/domaine-du-chatelet.html": {
   "hash": "d15f039e28da",
@@ -572,11 +572,11 @@
   "date": "2026-12-19"
  },
  "hotels/grand-pavillon-chantilly.html": {
-  "hash": "6d7292355114",
-  "date": "2026-12-16"
+  "hash": "68d77ec52ae1",
+  "date": "2026-12-25"
  },
  "hotels/le-donjon-etretat.html": {
-  "hash": "151f5ab63344",
-  "date": "2026-12-16"
+  "hash": "67f1190fe620",
+  "date": "2026-12-25"
  }
 }

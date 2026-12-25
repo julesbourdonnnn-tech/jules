@@ -128,43 +128,51 @@
       "news": []
     },
     "le-donjon-etretat": {
-      "checked": "2026-12-11",
+      "checked": "2026-12-25",
       "news": []
     },
     "grand-controle-versailles": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "grand-pavillon-chantilly": {
-      "checked": "2026-12-13",
-      "news": []
+      "checked": "2026-12-25",
+      "news": [
+        {
+          "date": "2026-12-25",
+          "type": "info",
+          "text": "La piscine est fermée pour une pause hivernale jusqu’au 31 janvier 2027, et les soins du visage sont suspendus ; massages et soins du corps restent réservables.",
+          "source": "https://hiver.legrandpavillonchantilly.com/",
+          "until": "2027-02-01"
+        }
+      ]
     },
     "moulin-du-roc": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "refuge-de-solaise": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "bulles-de-savoie": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "cabanes-de-blanche": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "cabanes-du-goutty": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "cabanes-du-moulin": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "fermes-de-marie": {
-      "checked": "2026-12-13",
+      "checked": "2026-12-25",
       "news": []
     },
     "les-hautes-roches": {
