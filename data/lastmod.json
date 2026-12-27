@@ -20,8 +20,8 @@
   "date": "2026-11-24"
  },
  "guides/index.html": {
-  "hash": "d39ba0bffdc1",
-  "date": "2026-12-16"
+  "hash": "96f9302657af",
+  "date": "2026-12-27"
  },
  "guides/coups-de-coeur-de-jules.html": {
   "hash": "f3107cc493f6",
@@ -304,8 +304,8 @@
   "date": "2026-11-27"
  },
  "guides/noel-insolite.html": {
-  "hash": "cd7cd6eaf9eb",
-  "date": "2026-12-16"
+  "hash": "28563cc576e7",
+  "date": "2026-12-27"
  },
  "guides/week-end-de-paques-insolite.html": {
   "hash": "21cf7c75c7e8",
@@ -340,8 +340,8 @@
   "date": "2026-12-16"
  },
  "hotels/loire-valley-lodges.html": {
-  "hash": "9b54d17db04d",
-  "date": "2026-12-16"
+  "hash": "b9ab68ad7d01",
+  "date": "2026-12-27"
  },
  "hotels/pella-roca.html": {
   "hash": "3112a7d39781",
@@ -376,32 +376,32 @@
   "date": "2026-12-17"
  },
  "hotels/les-roches-rouges.html": {
-  "hash": "aeee6da59dd8",
-  "date": "2026-12-16"
+  "hash": "03c32d244827",
+  "date": "2026-12-27"
  },
  "hotels/auberge-saint-pierre.html": {
   "hash": "8f67aefc6d0f",
   "date": "2026-12-19"
  },
  "hotels/off-paris-seine.html": {
-  "hash": "d161710538b8",
-  "date": "2026-12-16"
+  "hash": "2cebc4a197b7",
+  "date": "2026-12-27"
  },
  "hotels/hotel-le-corbusier.html": {
   "hash": "79fb2b43b84d",
   "date": "2026-12-23"
  },
  "hotels/refuge-de-solaise.html": {
-  "hash": "9bd0dd2c967e",
-  "date": "2026-12-25"
+  "hash": "43592431def2",
+  "date": "2026-12-27"
  },
  "hotels/village-igloo-val-thorens.html": {
-  "hash": "70f05cc67f36",
-  "date": "2026-12-21"
+  "hash": "2da45130c03e",
+  "date": "2026-12-27"
  },
  "hotels/alpinest.html": {
-  "hash": "a9741118cfe2",
-  "date": "2026-12-19"
+  "hash": "2ae9b7f5e858",
+  "date": "2026-12-27"
  },
  "hotels/cabanes-du-moulin.html": {
   "hash": "e5e464b72a42",
@@ -412,24 +412,24 @@
   "date": "2026-12-17"
  },
  "hotels/hotel-particulier-montmartre.html": {
-  "hash": "d701dbb48e43",
-  "date": "2026-12-23"
+  "hash": "f9b0239c3764",
+  "date": "2026-12-27"
  },
  "hotels/cour-des-loges.html": {
-  "hash": "f3ed4b9d2a5b",
-  "date": "2026-12-21"
+  "hash": "5bf933680a1a",
+  "date": "2026-12-27"
  },
  "hotels/fermes-de-marie.html": {
-  "hash": "689b2e1df749",
-  "date": "2026-12-25"
+  "hash": "65943bd65b8e",
+  "date": "2026-12-27"
  },
  "hotels/chateau-de-la-resle.html": {
   "hash": "6b19efd9117b",
   "date": "2026-12-19"
  },
  "hotels/sources-de-caudalie.html": {
-  "hash": "8e02b99e72a1",
-  "date": "2026-12-16"
+  "hash": "99d90917bf6b",
+  "date": "2026-12-27"
  },
  "hotels/casadelmar.html": {
   "hash": "3d96f3f514ae",
@@ -440,44 +440,44 @@
   "date": "2026-12-23"
  },
  "hotels/pic-du-midi.html": {
-  "hash": "0ae46a060d70",
-  "date": "2026-12-16"
+  "hash": "d749d1e9da9e",
+  "date": "2026-12-27"
  },
  "hotels/refuge-du-montenvers.html": {
-  "hash": "f7bbee84291d",
-  "date": "2026-12-17"
+  "hash": "1c0572b3d943",
+  "date": "2026-12-27"
  },
  "hotels/refuge-de-la-traye.html": {
-  "hash": "fbb8d3b15985",
-  "date": "2026-12-17"
+  "hash": "82b692778188",
+  "date": "2026-12-27"
  },
  "hotels/refuge-chez-la-tante.html": {
-  "hash": "348996876f69",
-  "date": "2026-12-17"
+  "hash": "36e0b9a1276c",
+  "date": "2026-12-27"
  },
  "hotels/molitor.html": {
-  "hash": "238fb1a20698",
-  "date": "2026-12-16"
+  "hash": "81d9bab73ec8",
+  "date": "2026-12-27"
  },
  "hotels/maison-souquet.html": {
-  "hash": "ad3a5098afb6",
-  "date": "2026-12-16"
+  "hash": "db1dc4a998a8",
+  "date": "2026-12-27"
  },
  "hotels/intercontinental-lyon-hotel-dieu.html": {
-  "hash": "3f958652703c",
-  "date": "2026-12-23"
+  "hash": "47259eced7c1",
+  "date": "2026-12-27"
  },
  "hotels/hotel-de-la-cite-carcassonne.html": {
-  "hash": "bda94c7730c8",
-  "date": "2026-12-21"
+  "hash": "fe0eed22635f",
+  "date": "2026-12-27"
  },
  "hotels/grand-controle-versailles.html": {
-  "hash": "e5f68924884b",
-  "date": "2026-12-25"
+  "hash": "2720b536892d",
+  "date": "2026-12-27"
  },
  "hotels/ile-louet.html": {
-  "hash": "14b2d89cbcce",
-  "date": "2026-12-16"
+  "hash": "c50d383fc515",
+  "date": "2026-12-27"
  },
  "hotels/cap-estel.html": {
   "hash": "493426ba6dba",
@@ -520,8 +520,8 @@
   "date": "2026-12-17"
  },
  "hotels/nids-des-vosges.html": {
-  "hash": "487e7b7c93bd",
-  "date": "2026-12-19"
+  "hash": "67ad0cc6e796",
+  "date": "2026-12-27"
  },
  "hotels/domaine-de-murtoli.html": {
   "hash": "bda581e4e42b",
@@ -532,28 +532,28 @@
   "date": "2026-12-17"
  },
  "hotels/nids-de-chlorofil.html": {
-  "hash": "dd1fd88bfe82",
-  "date": "2026-12-16"
+  "hash": "5a4abd6d2df8",
+  "date": "2026-12-27"
  },
  "hotels/cabanes-de-blanche.html": {
   "hash": "ecddce14c7c4",
   "date": "2026-12-25"
  },
  "hotels/lieu-dieu.html": {
-  "hash": "14ca759bfb39",
-  "date": "2026-12-16"
+  "hash": "21f7497a2d3e",
+  "date": "2026-12-27"
  },
  "hotels/villa-rene-lalique.html": {
-  "hash": "a35f8c86f6b7",
-  "date": "2026-12-19"
+  "hash": "232559c6b2f4",
+  "date": "2026-12-27"
  },
  "hotels/cabanes-du-goutty.html": {
-  "hash": "3c93226f4f86",
-  "date": "2026-12-25"
+  "hash": "95989bbb7125",
+  "date": "2026-12-27"
  },
  "hotels/domaine-du-chatelet.html": {
-  "hash": "d15f039e28da",
-  "date": "2026-12-21"
+  "hash": "c41ff40ffc06",
+  "date": "2026-12-27"
  },
  "hotels/cabane-du-perche.html": {
   "hash": "e4fec20cf4f2",
@@ -564,8 +564,8 @@
   "date": "2026-12-23"
  },
  "hotels/parister.html": {
-  "hash": "a2236abe8f8d",
-  "date": "2026-12-23"
+  "hash": "27769836f855",
+  "date": "2026-12-27"
  },
  "hotels/chateau-d-augerville.html": {
   "hash": "16846e96037e",

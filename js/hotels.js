@@ -208,7 +208,7 @@ window.HOTELS = [
     rooms: "12 chambres troglodytiques",
     forYou: ["Vous aimez la gastronomie et les vins de Loire", "Vous rêvez de dormir dans la roche, face au fleuve"],
     notForYou: ["Vous cherchez un lieu isolé en pleine nature", "Vous voulez des chambres très lumineuses"],
-    closed: { until: "2026-12-31", label: "Fermé pour rénovation jusqu'à fin 2026", note: "L'établissement est annoncé fermé pour travaux du 1er février au 31 décembre 2026 (dates à confirmer auprès de lui). Je remettrai la fiche en avant dès sa réouverture." },
+    closed: { until: "2027-09-30", label: "Fermé pour travaux jusqu’à l’automne 2027", note: "Fermé pour d’importants travaux après un changement de propriétaire (ICI Touraine). Relais & Châteaux annonce la réouverture en septembre 2027, sous le nom Hautes Roches – Pavillon des Vues. Je remettrai la fiche en avant à ce moment-là." },
     photos: 5, website: "https://www.leshautesroches.com/",
   },
   {

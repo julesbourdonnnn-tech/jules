@@ -176,31 +176,39 @@
       "news": []
     },
     "les-hautes-roches": {
-      "checked": "2026-12-13",
-      "news": []
+      "checked": "2026-12-27",
+      "news": [
+        {
+          "date": "2026-12-27",
+          "type": "fermeture",
+          "text": "Fermé pour travaux ; Relais & Châteaux annonce la réouverture en septembre 2027, sous le nom Hautes Roches – Pavillon des Vues, avec 15 chambres.",
+          "source": "https://www.tourmag.com/Relais-Chateaux-accueille-16-nouveaux-membres_a134317.html",
+          "until": "2027-09-30"
+        }
+      ]
     },
     "nids-de-chlorofil": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "les-roches-rouges": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "sources-de-caudalie": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "lieu-dieu": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "loire-valley-lodges": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "ile-louet": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": [
         {
           "date": "2026-12-15",
@@ -212,11 +220,11 @@
       ]
     },
     "maison-souquet": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "molitor": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": [
         {
           "date": "2026-12-15",
@@ -228,7 +236,7 @@
       ]
     },
     "pic-du-midi": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-27",
       "news": []
     },
     "off-paris-seine": {
