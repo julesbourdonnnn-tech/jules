@@ -240,43 +240,51 @@
       "news": []
     },
     "off-paris-seine": {
-      "checked": "2026-12-15",
+      "checked": "2026-12-29",
       "news": []
     },
     "pella-roca": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "phare-de-kerbel": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "refuge-chez-la-tante": {
-      "checked": "2026-12-17",
-      "news": []
+      "checked": "2026-12-29",
+      "news": [
+        {
+          "date": "2026-12-29",
+          "type": "reouverture",
+          "text": "La saison d’hiver est annoncée à partir du 19 décembre 2026, jusqu’à fin mars ou début avril 2027 selon les sources ; accès par la télécabine du Bettex-Mont d’Arbois avant 16 h 30.",
+          "source": "https://tourism.saintgervais.com/i-want-to/sleeping/hotels/refuge-chez-la-tante-mont-darbois-saint-gervais-les-bains-en-5929755/",
+          "until": "2027-03-29"
+        }
+      ]
     },
     "refuge-de-la-traye": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "refuge-du-montenvers": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "relais-de-chambord": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "rocaminori": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "gare-de-guiscriff": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "troglododo": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "news": []
     },
     "villa-la-coste": {
