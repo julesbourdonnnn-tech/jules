@@ -45,23 +45,31 @@
       "checked": "2026-12-31"
     },
     "chateau-de-la-treyne": {
-      "news": [],
-      "checked": "2026-12-21"
+      "news": [
+        {
+          "date": "2027-01-01",
+          "type": "fermeture",
+          "text": "Fermeture d’hiver : après les fêtes (jusqu’au 2 janvier), le château annonce sa réouverture le 27 mars 2027.",
+          "source": "https://www.relaischateaux.com/us/restaurant/chateau-de-la-treyne/",
+          "until": "2027-03-27"
+        }
+      ],
+      "checked": "2027-01-01"
     },
     "cour-des-loges": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "dihan": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "domaine-de-murtoli": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "domaine-des-etangs": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": [
         {
           "date": "2026-11-27",
@@ -72,19 +80,19 @@
       ]
     },
     "domaine-du-chatelet": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "ecrin-d-auvergne": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "fontevraud-l-ermitage": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "hotel-de-la-cite-carcassonne": {
-      "checked": "2026-12-21",
+      "checked": "2027-01-01",
       "news": []
     },
     "hotel-le-corbusier": {
@@ -225,15 +233,7 @@
     },
     "molitor": {
       "checked": "2026-12-27",
-      "news": [
-        {
-          "date": "2026-12-15",
-          "type": "evenement",
-          "text": "Le 31 décembre 2026, l’hôtel organise son réveillon dans le bassin intérieur (400 invités, DJ, baignade, buffets) ; un séjour de deux nuits peut y être associé.",
-          "source": "https://www.paris.fr/evenements/le-31-decembre-molitor-embarque-400-passagers-pour-une-croisiere-ephemere-inedite-dans-son-bassin-interieur-128056",
-          "until": "2027-01-01"
-        }
-      ]
+      "news": []
     },
     "pic-du-midi": {
       "checked": "2026-12-27",
@@ -292,7 +292,7 @@
       "news": []
     },
     "villa-rene-lalique": {
-      "checked": "2026-12-19",
+      "checked": "2027-01-01",
       "news": []
     },
     "village-igloo-val-thorens": {
